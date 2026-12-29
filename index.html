@@ -22,6 +22,9 @@ figure img{width:100%;height:220px;object-fit:contain;cursor:zoom-in}figcaption{
 section{padding-bottom:12px;scroll-margin-top:90px}
 @media(max-width:900px){.hero,.two{grid-template-columns:1fr}p{text-align:left}#menu{display:block}nav{display:none;width:100%}nav.open{display:flex}}
 @media print{#bg-canvas,header,.btn,#box{display:none!important}:root{--text:#000;--muted:#222;--panel:#fff;--green:#065f46;color-scheme:light}body{background:#fff}.hero{grid-template-columns:1.3fr 1fr}figure,article,.hero{break-inside:avoid}h2{break-after:avoid}.profile-photo-frame{background:#fff}}
+
+p{max-width:none}
+@media(min-width:901px){.prose{columns:2;column-gap:56px}.prose p{margin-top:0}.cards{grid-template-columns:1fr 1fr!important}}
 </style></head><body><canvas id="bg-canvas"></canvas>
 <header><a class="logo" href="index.html">Nadim Mahmud Jewel</a><button id="menu" aria-label="Menu" aria-expanded="false">☰</button><nav><a href="index.html" data-i18n="home">Home</a><a href="marine.html" data-i18n="mar">Marine & boatbuilding</a><a href="ev.html" data-i18n="ev">EV & automotive</a><a href="#con" data-i18n="con">Contact</a><select id="langSelect" aria-label="Language"><option value="en">English</option><option value="zh">中文</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="fr">Français</option></select><button onclick="print()" data-i18n="pdf">Print / save PDF</button></nav></header>
 <main><div class="hero"><div><h1 class="" data-i18n="h_hub">Engineering across water and road</h1><p class="" data-i18n="p_hub">Marine technology and electric mobility, from workshop and dockyard to factory visits and international trade.</p><p><a class="btn" href="marine.html" data-i18n="mar">Marine & boatbuilding</a> <a class="btn" href="ev.html" data-i18n="ev">EV & automotive</a></p></div><div class="profile-photo-frame"><img src="Nadim_Mahmud.png" alt="Nadim Mahmud Jewel"></div></div>
@@ -37,7 +40,7 @@ const I18N={
   "h_hub": "Engineering across water and road",
   "p_hub": "Marine technology and electric mobility, from workshop and dockyard to factory visits and international trade.",
   "h_mar": "Marine technology and aluminium boatbuilding",
-  "p_mar": "Dockyard and sea experience, including MT Mercantile 14 (IMO 8669735) and fishing vessel work, with a focus on 5083/5086 marine aluminium. Backed by a Bangladesh Marine Technology diploma.",
+  "p_mar": "Marine and mechanical engineer with sea and dockyard experience, focused on building 5083/5086 aluminium boats.",
   "p_ev": "Electric mobility work covering LFP micro-mobility, BOM and CAD, factory audits and B2B trade, with a B.Eng. from Liaoning Technical University.",
   "exp": "Experience",
   "cred": "Credentials",
@@ -57,7 +60,7 @@ const I18N={
   "h_hub": "跨越水上与陆路的工程实践",
   "p_hub": "涵盖船舶技术与电动出行：从车间、船坞到工厂考察与国际贸易。",
   "h_mar": "船舶技术与铝合金造船",
-  "p_mar": "具备船坞与海上经验，包括 MT Mercantile 14（IMO 8669735）及渔船工作，专注 5083/5086 船用铝合金。持有孟加拉国船舶技术文凭。",
+  "p_mar": "兼具船舶与机械工程背景，拥有海上及船坞经验，专注于 5083/5086 铝合金船艇制造。",
   "p_ev": "电动出行工作涵盖磷酸铁锂微出行、物料清单与 CAD、工厂审核及 B2B 贸易；持有辽宁工程技术大学工学学士学位。",
   "exp": "经历",
   "cred": "学历与证书",
@@ -77,7 +80,7 @@ const I18N={
   "h_hub": "Ingeniería en el agua y en la carretera",
   "p_hub": "Tecnología naval y movilidad eléctrica: del taller y el astillero a las fábricas y el comercio internacional.",
   "h_mar": "Tecnología naval y construcción en aluminio",
-  "p_mar": "Experiencia en astillero y en el mar, incluido el MT Mercantile 14 (IMO 8669735) y buques pesqueros, con foco en aluminio naval 5083/5086. Diploma de Tecnología Marina de Bangladés.",
+  "p_mar": "Ingeniero naval y mecánico con experiencia en mar y astillero, enfocado en la construcción de embarcaciones de aluminio 5083/5086.",
   "p_ev": "Trabajo en movilidad eléctrica: micromovilidad LFP, BOM y CAD, auditorías de fábrica y comercio B2B. Ingeniería (B.Eng.) por la Liaoning Technical University.",
   "exp": "Experiencia",
   "cred": "Credenciales",
@@ -97,7 +100,7 @@ const I18N={
   "h_hub": "Ingenieurarbeit zu Wasser und auf der Straße",
   "p_hub": "Schiffstechnik und Elektromobilität: von Werkstatt und Werft bis Fabrikbesuch und internationalem Handel.",
   "h_mar": "Schiffstechnik und Aluminiumbootsbau",
-  "p_mar": "Werft- und Seeerfahrung, darunter MT Mercantile 14 (IMO 8669735) und Fischereifahrzeuge, Schwerpunkt Marinealuminium 5083/5086. Diplom in Schiffstechnik aus Bangladesch.",
+  "p_mar": "Schiffs- und Maschinenbauingenieur mit See- und Werfterfahrung, Schwerpunkt Bau von Booten aus Aluminium 5083/5086.",
   "p_ev": "Elektromobilität: LFP-Kleinfahrzeuge, Stücklisten und CAD, Werksaudits und B2B-Handel. B.Eng. der Liaoning Technical University.",
   "exp": "Erfahrung",
   "cred": "Nachweise",
@@ -117,7 +120,7 @@ const I18N={
   "h_hub": "Ingegneria per acqua e strada",
   "p_hub": "Tecnologia navale e mobilità elettrica: da officina e cantiere alle fabbriche e al commercio internazionale.",
   "h_mar": "Tecnologia navale e barche in alluminio",
-  "p_mar": "Esperienza in cantiere e in mare, tra cui MT Mercantile 14 (IMO 8669735) e pescherecci, con attenzione all’alluminio navale 5083/5086. Diploma in tecnologia marina del Bangladesh.",
+  "p_mar": "Ingegnere navale e meccanico con esperienza in mare e in cantiere, orientato alla costruzione di barche in alluminio 5083/5086.",
   "p_ev": "Mobilità elettrica: micromobilità LFP, distinta base e CAD, audit di fabbrica e commercio B2B. B.Eng. della Liaoning Technical University.",
   "exp": "Esperienza",
   "cred": "Credenziali",
@@ -137,7 +140,7 @@ const I18N={
   "h_hub": "L’ingénierie sur l’eau et sur la route",
   "p_hub": "Technologie marine et mobilité électrique : de l’atelier et du chantier naval aux usines et au commerce international.",
   "h_mar": "Technologie marine et bateaux en aluminium",
-  "p_mar": "Expérience en chantier naval et en mer, dont le MT Mercantile 14 (IMO 8669735) et des navires de pêche, axée sur l’aluminium marin 5083/5086. Diplôme de technologie marine du Bangladesh.",
+  "p_mar": "Ingénieur naval et mécanique avec une expérience en mer et en chantier, axé sur la construction de bateaux en aluminium 5083/5086.",
   "p_ev": "Mobilité électrique : micromobilité LFP, nomenclatures et CAD, audits d’usine et commerce B2B. B.Eng. de la Liaoning Technical University.",
   "exp": "Expérience",
   "cred": "Diplômes",
@@ -162,8 +165,12 @@ $('#menu').onclick=e=>e.target.setAttribute('aria-expanded',$('nav').classList.t
 const box=$('#box');
 document.querySelectorAll('figure img').forEach(i=>{i.tabIndex=0;i.onclick=()=>{box.firstChild.src=i.src;box.firstChild.alt=i.alt;box.hidden=false};i.onkeydown=e=>{if(e.key==='Enter')i.click()}});
 box.onclick=()=>box.hidden=true;addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true});
-const cv=$('#bg-canvas'),x=cv.getContext('2d');
-function draw(){const w=cv.width=innerWidth,h=cv.height=innerHeight,p=Array.from({length:60},()=>[Math.random()*w,Math.random()*h]);x.strokeStyle=x.fillStyle='rgba(56,189,248,.18)';
-p.forEach((a,i)=>{x.fillRect(a[0],a[1],2,2);p.slice(i+1).forEach(b=>{if(Math.hypot(a[0]-b[0],a[1]-b[1])<140){x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}})})}
-addEventListener('resize',draw);draw();
+const cv=$('#bg-canvas'),x=cv.getContext('2d');let w,h,p;
+function size(){w=cv.width=innerWidth;h=cv.height=innerHeight;p=Array.from({length:Math.min(90,w*h/14000|0)},()=>({x:Math.random()*w,y:Math.random()*h,u:Math.random()-.5,v:Math.random()-.5}))}
+function draw(){x.clearRect(0,0,w,h);x.strokeStyle=x.fillStyle='rgba(56,189,248,.28)';
+p.forEach((a,i)=>{a.x+=a.u;a.y+=a.v;if(a.x<0||a.x>w)a.u*=-1;if(a.y<0||a.y>h)a.v*=-1;x.fillRect(a.x-1,a.y-1,2,2);
+for(let j=i+1;j<p.length;j++){const b=p[j];if(Math.hypot(a.x-b.x,a.y-b.y)<140){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}})}
+function loop(){draw();requestAnimationFrame(loop)}
+addEventListener('resize',()=>{size();draw()});size();
+matchMedia('(prefers-reduced-motion: reduce)').matches?draw():loop();
 </script></body></html>
