@@ -11,96 +11,54 @@ const TRANSLATIONS = {
     nav_about: "About", nav_careers: "Resumes", nav_exp: "Experience",
     nav_creds: "Credentials", nav_gallery: "Gallery", nav_contact: "Contact",
     nav_home: "Home", nav_profile: "Profile", nav_edu: "Education", nav_skills: "Skills",
-    print_full: "Print / Save Full Resume", print_section: "Print Section (HR)",
+    nav_refs: "References", print_full: "Print / Save Full Resume",
     back_home: "← Back to Main Portfolio",
-    hero_eyebrow: "Marine & Mechanical Engineering | International Business",
-    hero_sub: "Engineering Across Mobility, Marine & Manufacturing",
-    hero_desc: "Dual-qualified Marine and Mechanical Engineering professional combining vessel operations, mechanical manufacturing, EV industry exposure, and international B2B trade.",
-    btn_explore: "Explore My Resumes", btn_contact: "Contact Me",
-    careers_title: "Two Specialized Professional Resumes",
-    ev_btn: "View EV Resume →", marine_btn: "View Marine Resume →",
     creds_title: "Verified Degrees & Official Credentials",
-    creds_desc: "Click any certificate to inspect full-size. Bangladeshi Marine Diploma includes Education Board, Foreign Ministry & Chinese Embassy attestation, plus certified Chinese translation.",
     gallery_title: "Professional Gallery"
   },
   zh: {
     nav_about: "关于我", nav_careers: "双行业简历", nav_exp: "工作经验",
     nav_creds: "学历与证书", nav_gallery: "图库", nav_contact: "联系方式",
     nav_home: "首页", nav_profile: "个人简介", nav_edu: "教育背景", nav_skills: "专业技能",
-    print_full: "打印 / 保存完整简历", print_section: "打印此板块 (HR)",
+    nav_refs: "推荐人", print_full: "打印 / 保存完整简历",
     back_home: "← 返回主作品集",
-    hero_eyebrow: "轮机与机械工程 | 国际贸易",
-    hero_sub: "横跨新能源电动车、船舶制造与国际业务",
-    hero_desc: "拥有轮机与机械工程双重背景，具备船舶运维、中国制造业协同、电动车研发对接与跨国B2B贸易经验。",
-    btn_explore: "查看专业简历", btn_contact: "联系我",
-    careers_title: "两份专项职业简历",
-    ev_btn: "查看电动车简历 →", marine_btn: "查看船舶简历 →",
     creds_title: "认证学历与荣誉资质",
-    creds_desc: "点击证书查看大图。孟加拉国轮机工程文凭已附教育委员会、外交部与中国大使馆认证及中文翻译件。",
     gallery_title: "职业图库"
   },
   fr: {
     nav_about: "À propos", nav_careers: "CV", nav_exp: "Expérience",
     nav_creds: "Diplômes", nav_gallery: "Galerie", nav_contact: "Contact",
     nav_home: "Accueil", nav_profile: "Profil", nav_edu: "Formation", nav_skills: "Compétences",
-    print_full: "Imprimer / Enregistrer le CV", print_section: "Imprimer cette section (RH)",
+    nav_refs: "Références", print_full: "Imprimer / Enregistrer le CV",
     back_home: "← Retour au portfolio",
-    hero_eyebrow: "Génie Maritime & Mécanique | Commerce International",
-    hero_sub: "Ingénierie en Mobilité, Marine & Fabrication",
-    hero_desc: "Ingénieur doublement qualifié (Marine & Mécanique) alliant opérations navales, fabrication industrielle, véhicules électriques et commerce B2B international.",
-    btn_explore: "Voir mes CV", btn_contact: "Me contacter",
-    careers_title: "Deux CV Professionnels Spécialisés",
-    ev_btn: "Voir CV Auto / VE →", marine_btn: "Voir CV Marine →",
     creds_title: "Diplômes Vérifiés & Attestations",
-    creds_desc: "Cliquez sur un certificat pour l'agrandir. Diplôme maritime attesté par l'Education Board, le Ministère des Affaires étrangères et l'Ambassade de Chine.",
     gallery_title: "Galerie Professionnelle"
   },
   it: {
     nav_about: "Chi sono", nav_careers: "CV", nav_exp: "Esperienza",
     nav_creds: "Certificati", nav_gallery: "Galleria", nav_contact: "Contatti",
     nav_home: "Home", nav_profile: "Profilo", nav_edu: "Istruzione", nav_skills: "Competenze",
-    print_full: "Stampa / Salva CV Completo", print_section: "Stampa Sezione (HR)",
+    nav_refs: "Referenze", print_full: "Stampa / Salva CV Completo",
     back_home: "← Torna al Portfolio",
-    hero_eyebrow: "Ingegneria Navale & Meccanica | Commercio Internazionale",
-    hero_sub: "Ingegneria per Mobilità, Nautica e Produzione",
-    hero_desc: "Ingegnere con doppia qualifica navale e meccanica, esperto in operazioni marittime, produzione industriale, veicoli elettrici e commercio B2B internazionale.",
-    btn_explore: "Esplora i miei CV", btn_contact: "Contattami",
-    careers_title: "Due CV Professionali Specializzati",
-    ev_btn: "Vedi CV Auto / EV →", marine_btn: "Vedi CV Nautica →",
     creds_title: "Diplomi Verificati e Credenziali",
-    creds_desc: "Clicca su qualsiasi certificato per ingrandirlo. Diploma nautico attestato dall'Education Board, dal Ministero degli Esteri e dall'Ambasciata Cinese.",
     gallery_title: "Galleria Professionale"
   },
   es: {
     nav_about: "Sobre mí", nav_careers: "CV", nav_exp: "Experiencia",
     nav_creds: "Credenciales", nav_gallery: "Galería", nav_contact: "Contacto",
     nav_home: "Inicio", nav_profile: "Perfil", nav_edu: "Educación", nav_skills: "Habilidades",
-    print_full: "Imprimir / Guardar CV Completo", print_section: "Imprimir Sección (RRHH)",
+    nav_refs: "Referencias", print_full: "Imprimir / Guardar CV Completo",
     back_home: "← Volver al Portafolio",
-    hero_eyebrow: "Ingeniería Naval y Mecánica | Comercio Internacional",
-    hero_sub: "Ingeniería en Movilidad, Marina y Manufactura",
-    hero_desc: "Profesional con doble titulación en Ingeniería Naval y Mecánica, combinando operaciones de buques, manufactura industrial, vehículos eléctricos y comercio B2B.",
-    btn_explore: "Ver mis CV", btn_contact: "Contactar",
-    careers_title: "Dos Currículums Especializados",
-    ev_btn: "Ver CV Auto / EV →", marine_btn: "Ver CV Marina →",
     creds_title: "Títulos Verificados y Certificados",
-    creds_desc: "Haz clic en cualquier certificado para verlo completo. Diploma marítimo con atestación de la Junta Educativa, Cancillería y la Embajada China.",
     gallery_title: "Galería Profesional"
   },
   de: {
     nav_about: "Über mich", nav_careers: "Lebensläufe", nav_exp: "Erfahrung",
     nav_creds: "Zeugnisse", nav_gallery: "Galerie", nav_contact: "Kontakt",
     nav_home: "Start", nav_profile: "Profil", nav_edu: "Ausbildung", nav_skills: "Fähigkeiten",
-    print_full: "Vollständigen Lebenslauf drucken", print_section: "Abschnitt drucken (HR)",
+    nav_refs: "Referenzen", print_full: "Vollständigen Lebenslauf drucken",
     back_home: "← Zurück zum Portfolio",
-    hero_eyebrow: "Schiffs- & Maschinenbau | Internationaler Handel",
-    hero_sub: "Ingenieurwesen für Mobilität, Marine & Fertigung",
-    hero_desc: "Doppelt qualifizierter Schiffs- und Maschinenbauingenieur mit Erfahrung in Schiffsbetrieb, industrieller Fertigung, E-Mobilität und internationalem B2B-Handel.",
-    btn_explore: "Lebensläufe ansehen", btn_contact: "Kontakt",
-    careers_title: "Zwei spezialisierte Lebensläufe",
-    ev_btn: "EV-Lebenslauf →", marine_btn: "Marine-Lebenslauf →",
     creds_title: "Beglaubigte Abschlüsse & Zertifikate",
-    creds_desc: "Klicken Sie auf ein Zertifikat für die Vollansicht. Marine-Diplom mit Bestätigung des Education Board, Außenministerium & chinesischer Botschaft.",
     gallery_title: "Professionelle Galerie"
   }
 };
@@ -115,7 +73,64 @@ function applyLanguage(lang) {
   });
 }
 
-// Clean A4 Resume Print (replaces raw browser dark-mode print dump)
+// Inject interactive particle background on every page automatically
+function initParticleBackground() {
+  if (document.getElementById("bg-canvas")) return;
+  const canvas = document.createElement("canvas");
+  canvas.id = "bg-canvas";
+  document.body.prepend(canvas);
+
+  const ctx = canvas.getContext("2d");
+  let w, h;
+  const resize = () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  };
+  window.addEventListener("resize", resize);
+  resize();
+
+  const count = Math.min(80, Math.floor((w * h) / 14500));
+  const particles = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.5,
+    vy: (Math.random() - 0.5) * 0.5,
+    r: Math.random() * 1.6 + 1
+  }));
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(56, 189, 248, 0.72)";
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const dist = Math.hypot(p.x - q.x, p.y - q.y);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${0.18 * (1 - dist / 130)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+// Clean A4 Resume Print
 function printCleanResume() {
   const isMarine = window.location.pathname.toLowerCase().includes("/marine/");
   const photoSrc = isMarine ? "../Md_NADIM_MAHMUD.png" : "../Nadim_Mahmud.png";
@@ -127,6 +142,7 @@ function printCleanResume() {
     : "Professional Resume · Automotive & Green Energy";
 
   const sections = Array.from(document.querySelectorAll("main .resume-section"))
+    .filter(sec => !sec.classList.contains("no-print"))
     .map(sec => {
       const clone = sec.cloneNode(true);
       clone.querySelectorAll(".no-print, button").forEach(n => n.remove());
@@ -153,64 +169,38 @@ function printCleanResume() {
     font-family: "Segoe UI", Inter, Arial, sans-serif;
     color: #0f172a;
     background: #fff;
-    font-size: 10pt;
+    font-size: 9.8pt;
     line-height: 1.45;
   }
   .doc-header {
     display: grid;
-    grid-template-columns: 92px 1fr auto;
-    gap: 16px;
+    grid-template-columns: 88px 1fr auto;
+    gap: 14px;
     align-items: center;
-    padding-bottom: 12px;
+    padding-bottom: 10px;
     border-bottom: 2px solid #0f172a;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .doc-photo {
-    width: 92px;
-    height: 114px;
+    width: 88px;
+    height: 110px;
     object-fit: cover;
     object-position: 50% 15%;
     border-radius: 6px;
     border: 1px solid #cbd5e1;
   }
-  .doc-eyebrow {
-    font-size: 8pt;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #0369a1;
-  }
-  h1 { margin: 2px 0; font-size: 17pt; letter-spacing: 0.3px; }
-  .doc-role { font-size: 9.8pt; font-weight: 600; color: #334155; }
-  .doc-meta {
-    text-align: right;
-    font-size: 8.6pt;
-    color: #334155;
-    line-height: 1.5;
-    white-space: nowrap;
-  }
-  .doc-sec {
-    padding: 8px 0;
-    border-bottom: 1px solid #e2e8f0;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+  .doc-eyebrow { font-size: 7.8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #0369a1; }
+  h1 { margin: 2px 0; font-size: 16.5pt; }
+  .doc-role { font-size: 9.5pt; font-weight: 600; color: #334155; }
+  .doc-meta { text-align: right; font-size: 8.4pt; color: #334155; line-height: 1.48; white-space: nowrap; }
+  .doc-sec { padding: 7px 0; border-bottom: 1px solid #e2e8f0; break-inside: avoid; page-break-inside: avoid; }
   .doc-sec:last-child { border-bottom: none; }
-  .section-head { margin-bottom: 4px; }
-  h2 {
-    margin: 0 0 6px;
-    font-size: 11.5pt;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: #0f172a;
-    border-left: 3px solid #0284c7;
-    padding-left: 8px;
-  }
-  h3 { margin: 7px 0 2px; font-size: 10.2pt; color: #0f172a; }
-  .date { margin: 0 0 3px; font-size: 8.5pt; font-weight: 700; color: #047857; }
-  p { margin: 0 0 5px; color: #1e293b; }
-  ul { margin: 3px 0 6px; padding-left: 18px; }
-  li { margin: 2.5px 0; color: #1e293b; }
+  h2 { margin: 0 0 5px; font-size: 11pt; text-transform: uppercase; letter-spacing: 0.5px; color: #0f172a; border-left: 3px solid #0284c7; padding-left: 8px; }
+  h3 { margin: 6px 0 2px; font-size: 10pt; color: #0f172a; }
+  .date { margin: 0 0 3px; font-size: 8.4pt; font-weight: 700; color: #047857; }
+  p { margin: 0 0 4px; color: #1e293b; }
+  ul { margin: 3px 0 5px; padding-left: 18px; }
+  li { margin: 2px 0; color: #1e293b; }
   a { color: #0369a1; text-decoration: none; }
 </style>
 </head>
@@ -241,6 +231,8 @@ function printCleanResume() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  initParticleBackground();
+
   // Inject contact details
   document.querySelectorAll("[data-contact='email']").forEach(el => {
     el.textContent = CONTACT_INFO.email;
@@ -257,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
     else el.textContent = CONTACT_INFO.linkedin;
   });
 
-  // Override Print / Save Full Resume button to use clean A4 sheet
+  // Override Print button to use clean A4 sheet
   document.querySelectorAll("button[onclick*='window.print']").forEach(btn => {
     btn.removeAttribute("onclick");
     btn.addEventListener("click", e => {
@@ -280,28 +272,32 @@ document.addEventListener("DOMContentLoaded", () => {
     entries.forEach(entry => {
       if (entry.isIntersecting) entry.target.classList.add("visible");
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-  // Lightbox for gallery & certificates (keeps rotation synced)
-  const lb = document.getElementById("lightbox");
+  // Auto-ensure Lightbox exists and bind to gallery figures
+  let lb = document.getElementById("lightbox");
+  if (!lb) {
+    lb = document.createElement("div");
+    lb.id = "lightbox";
+    lb.className = "lightbox";
+    lb.innerHTML = `<button class="lightbox-close" aria-label="Close">&times;</button><img id="lightboxImg" src="" alt=""><div class="lightbox-caption" id="lightboxCap"></div>`;
+    document.body.appendChild(lb);
+  }
   const lbImg = document.getElementById("lightboxImg");
   const lbCap = document.getElementById("lightboxCap");
-  if (lb && lbImg) {
-    document.querySelectorAll(".gallery figure").forEach(fig => {
-      fig.addEventListener("click", () => {
-        const img = fig.querySelector("img");
-        const cap = fig.querySelector("figcaption");
-        lbImg.src = img.src;
-        lbImg.style.setProperty("--img-rot", img.style.getPropertyValue("--img-rot") || "0deg");
-        lbCap.textContent = cap ? cap.textContent : img.alt;
-        lb.classList.add("open");
-      });
+  document.querySelectorAll(".gallery figure").forEach(fig => {
+    fig.addEventListener("click", () => {
+      const img = fig.querySelector("img");
+      const cap = fig.querySelector("figcaption");
+      lbImg.src = img.src;
+      lbCap.textContent = cap ? cap.textContent : img.alt;
+      lb.classList.add("open");
     });
-    lb.addEventListener("click", e => {
-      if (e.target === lb || e.target.classList.contains("lightbox-close")) {
-        lb.classList.remove("open");
-      }
-    });
-  }
+  });
+  lb.addEventListener("click", e => {
+    if (e.target === lb || e.target.classList.contains("lightbox-close")) {
+      lb.classList.remove("open");
+    }
+  });
 });
