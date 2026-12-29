@@ -1,8 +1,9 @@
 // === UPDATE YOUR REAL CONTACT DETAILS ONCE HERE ===
 const CONTACT_INFO = {
-  email: "YOUR_EMAIL@example.com",
-  phone: "YOUR_PHONE_NUMBER",
-  linkedin: "https://www.linkedin.com/in/YOUR_PROFILE"
+  email: "nadimmahmudnmj@outlook.com",
+  phone: "+86 188 4180 0421",
+  wechat: "nmjewel",
+  linkedin: "https://www.linkedin.com/"
 };
 
 const TRANSLATIONS = {
@@ -210,48 +211,110 @@ function getHrSummaryForPage(sectionId) {
 
 function printSection(sectionId, fallbackTitle) {
   const summary = getHrSummaryForPage(sectionId);
-  let bodyHtml = "";
+  const bullets = summary ? summary.bullets : [];
+  const heading = summary ? summary.title : (fallbackTitle || "Executive Summary");
 
-  if (summary) {
-    bodyHtml = `
-      <h2>${summary.title}</h2>
-      <ul class="hr-list">
-        ${summary.bullets.map(item => `<li>${item}</li>`).join("")}
-      </ul>
-    `;
-  } else {
-    const el = document.getElementById(sectionId);
-    if (!el) return;
-    bodyHtml = `<h2>${fallbackTitle || "Section Summary"}</h2>` + el.innerHTML;
-  }
-
-  const win = window.open("", "_blank", "width=820,height=650");
+  const win = window.open("", "_blank", "width=900,height=750");
   if (!win) return;
+
+  const contentHtml = summary
+    ? `<ul class="hr-list">${bullets.map(b => `<li>${b}</li>`).join("")}</ul>`
+    : (document.getElementById(sectionId)?.innerHTML || "");
+
   win.document.write(`
-    <!DOCTYPE html><html><head><meta charset="UTF-8">
-    <title>MD Nadim Mahmud Jewel — HR Brief</title>
-    <style>
-      body { font-family: Arial, sans-serif; color: #111; line-height: 1.55; margin: 36px; }
-      .hr-head { border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
-      .hr-head h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
-      .hr-head p { margin: 3px 0 0; font-size: 12px; color: #444; }
-      .hr-tag { font-size: 11px; font-weight: bold; color: #0284c7; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
-      h2 { font-size: 16px; color: #0f172a; margin: 0 0 12px; border-left: 4px solid #0284c7; padding-left: 10px; }
-      .hr-list { padding-left: 18px; margin: 0; }
-      .hr-list li { margin-bottom: 8px; font-size: 14px; }
-      .hr-foot { margin-top: 28px; padding-top: 10px; border-top: 1px solid #ddd; font-size: 11px; color: #666; }
-      .no-print, button { display: none !important; }
-    </style></head><body>
-    <div class="hr-head">
-      <div>
-        <h1>MD NADIM MAHMUD JEWEL</h1>
-        <p>Marine &amp; Mechanical Engineer | Email: ${CONTACT_INFO.email} | Phone/WhatsApp: ${CONTACT_INFO.phone}</p>
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <title>MD Nadim Mahmud Jewel — ${heading}</title>
+      <style>
+        @page { size: A4; margin: 14mm; }
+        * { box-sizing: border-box; }
+        body {
+          font-family: "Segoe UI", Arial, sans-serif;
+          color: #0f172a;
+          margin: 0;
+          padding: 0;
+          line-height: 1.5;
+          font-size: 12.5px;
+        }
+        .sheet { border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
+        .top {
+          background: #0f172a;
+          color: #ffffff;
+          padding: 20px 24px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 16px;
+        }
+        .top h1 { margin: 0; font-size: 20px; letter-spacing: 0.4px; }
+        .top .sub { font-size: 12px; color: #38bdf8; margin-top: 4px; font-weight: 600; }
+        .top .contact { text-align: right; font-size: 11px; color: #cbd5e1; line-height: 1.55; }
+        .stats {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          background: #f8fafc;
+          border-bottom: 1px solid #e2e8f0;
+          text-align: center;
+          padding: 10px 16px;
+        }
+        .stat b { display: block; font-size: 14px; color: #0284c7; }
+        .stat span { font-size: 10px; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; }
+        .body { padding: 20px 24px; }
+        h2 {
+          font-size: 14px;
+          text-transform: uppercase;
+          letter-spacing: 0.8px;
+          color: #0f172a;
+          border-left: 4px solid #0284c7;
+          padding-left: 10px;
+          margin: 0 0 12px;
+        }
+        .hr-list { margin: 0; padding-left: 18px; }
+        .hr-list li { margin-bottom: 8px; color: #1e293b; }
+        .foot {
+          background: #f8fafc;
+          border-top: 1px solid #e2e8f0;
+          padding: 10px 24px;
+          font-size: 10.5px;
+          color: #64748b;
+          display: flex;
+          justify-content: space-between;
+        }
+        button, .no-print { display: none !important; }
+      </style>
+    </head>
+    <body>
+      <div class="sheet">
+        <div class="top">
+          <div>
+            <h1>MD NADIM MAHMUD JEWEL</h1>
+            <div class="sub">Marine &amp; Mechanical Engineer · Technical Trade &amp; Manufacturing</div>
+          </div>
+          <div class="contact">
+            Email: ${CONTACT_INFO.email}<br>
+            WhatsApp / Phone: ${CONTACT_INFO.phone}<br>
+            WeChat: ${CONTACT_INFO.wechat}
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>2 Degrees</b><span>Marine + Mech. Eng.</span></div>
+          <div class="stat"><b>4.26 / 4.5</b><span>Practice GPA (China)</span></div>
+          <div class="stat"><b>5 Languages</b><span>EN · ZH · BN · HI · UR</span></div>
+          <div class="stat"><b>10 Years</b><span>2016–2026 Verified</span></div>
+        </div>
+        <div class="body">
+          <h2>${heading}</h2>
+          ${contentHtml}
+        </div>
+        <div class="foot">
+          <span>Full Portfolio: https://nmjewel.github.io/NADIM-PORTFOLIO/</span>
+          <span>6 Degrees &amp; 6 Employer Letters Available for Verification</span>
+        </div>
       </div>
-      <div class="hr-tag">HR Quick Summary</div>
-    </div>
-    ${bodyHtml}
-    <div class="hr-foot">Full portfolio &amp; verified certificates: ${window.location.origin}/NADIM-PORTFOLIO/</div>
-    </body></html>
+    </body>
+    </html>
   `);
   win.document.close();
   win.focus();
@@ -266,6 +329,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.querySelectorAll("[data-contact='phone']").forEach(el => {
     el.textContent = CONTACT_INFO.phone;
+  });
+  document.querySelectorAll("[data-contact='wechat']").forEach(el => {
+    el.textContent = CONTACT_INFO.wechat;
   });
   document.querySelectorAll("[data-contact='linkedin']").forEach(el => {
     if (el.tagName === "A") el.href = CONTACT_INFO.linkedin;
