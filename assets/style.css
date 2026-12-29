@@ -347,29 +347,149 @@ footer {
   font-size: 13px;
 }
 
-@media (max-width: 780px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 30px; }
-  .hero { padding-top: 48px; }
-  .hero-grid > div:last-child { order: -1; }
-  .profile { max-width: 240px; }
-  .grid, .grid-3 { grid-template-columns: 1fr; }
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gallery img { height: 165px; }
-  .resume-header { flex-direction: column; align-items: flex-start; }
-}
-
-/* Clean HR Print Styles (Full Page) */
 @media print {
-  body { background: #fff !important; color: #111 !important; }
-  body::before, header, footer, .no-print, .lightbox { display: none !important; }
-  .container { width: 100% !important; margin: 0 !important; }
-  .card, .gallery figure {
-    background: #fff !important;
-    border: 1px solid #ddd !important;
-    box-shadow: none !important;
-    break-inside: avoid;
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
   }
-  .highlight { color: #111 !important; background: none !important; }
-  p, li, figcaption { color: #222 !important; }
-  .reveal { opacity: 1 !important; transform: none !important; }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt !important;
+    line-height: 1.42 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body::before,
+  header,
+  footer,
+  .no-print,
+  .lightbox,
+  .section-head button {
+    display: none !important;
+  }
+
+  .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Compact side-by-side resume header so photo never takes a whole page */
+  .resume-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 0 0 12px 0 !important;
+    margin-bottom: 12px !important;
+    border-bottom: 2px solid #0f172a !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .resume-photo {
+    width: 88px !important;
+    height: 108px !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+    border-radius: 8px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    flex-shrink: 0;
+  }
+
+  .resume-header h1 {
+    font-size: 18pt !important;
+    line-height: 1.15 !important;
+    margin: 2px 0 4px 0 !important;
+    color: #0f172a !important;
+  }
+
+  .resume-header h3 {
+    font-size: 10.5pt !important;
+    color: #0369a1 !important;
+    margin: 0 0 4px 0 !important;
+  }
+
+  .eyebrow {
+    color: #047857 !important;
+    font-size: 8.5pt !important;
+    letter-spacing: 1px !important;
+  }
+
+  .resume-section {
+    padding: 10px 0 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .resume-section h2 {
+    font-size: 12.5pt !important;
+    color: #0f172a !important;
+    border-left: 3px solid #0284c7 !important;
+    padding-left: 8px !important;
+    margin: 0 0 6px 0 !important;
+  }
+
+  .resume-section h3 {
+    font-size: 10.5pt !important;
+    color: #0f172a !important;
+    margin: 8px 0 2px 0 !important;
+  }
+
+  .date {
+    color: #047857 !important;
+    font-size: 9pt !important;
+    margin-bottom: 4px !important;
+  }
+
+  p, li, figcaption {
+    color: #1e293b !important;
+    font-size: 9.8pt !important;
+    margin: 0 0 5px 0 !important;
+  }
+
+  ul {
+    margin: 4px 0 6px 0 !important;
+    padding-left: 18px !important;
+  }
+
+  .grid, .grid-3, .gallery {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .card, .gallery figure {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 10px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card-photo, .gallery img {
+    height: 120px !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+  }
+
+  .highlight {
+    color: #0f172a !important;
+    background: none !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
 }
