@@ -104,6 +104,72 @@ const TRANSLATIONS = {
   }
 };
 
+// Smart HR Executive Summary (Key Points Only — No Story Paragraphs)
+const HR_SUMMARIES = {
+  about: {
+    title: "Executive Profile & Core Value",
+    bullets: [
+      "Dual-qualified: Diploma in Marine Engineering (Bangladesh) + B.Eng. Mechanical Design, Manufacturing & Automation (China)",
+      "Experience across marine vessel operations (60+ fleet), commercial vehicle diagnostics, Chinese manufacturing & B2B trade",
+      "Languages: English, Chinese, Bangla, Hindi, Urdu (cross-border factory & client coordination)",
+      "Available immediately for full-time roles in China or international markets"
+    ]
+  },
+  experience: {
+    title: "Key Experience Highlights",
+    bullets: [
+      "MT Mercantile 14 (Meghna Group, IMO 8669735): Trainee Engineer, 2,116 DWT / 842 GT oil tanker (~4 months)",
+      "Fishing Vessel: Junior Marine Engineer, onboard operations (~4 months)",
+      "Dockyard Operations: Junior Marine Engineer supporting 60+ vessels incl. 2,500T tankers/carriers & 3,500T new builds (~1.2 yrs)",
+      "Akij Motors (Bangladesh): Executive Service Engineer / CNG Service Manager — diagnostics & spare parts",
+      "Chinese Manufacturing & Trade: Foreign Trade Manager — BOM/CAD alignment, factory audits, QC & overseas B2B sales"
+    ]
+  },
+  credentials: {
+    title: "Verified Degrees & Official Attestations",
+    bullets: [
+      "B.Eng. Mechanical Design, Manufacturing & Automation — Liaoning Technical University, China (Government-verified)",
+      "Diploma in Engineering (Marine Technology) — Bangladesh, 4-year program (Education Board & Chinese Embassy attested)",
+      "Additional technical, welding, safety & honorary credentials available upon request"
+    ]
+  },
+  summary: {
+    title: "Marine & Boatbuilding — Executive Summary",
+    bullets: [
+      "Dual-qualified Marine & Mechanical Engineer targeting aluminum boats, commercial workboats & yacht manufacturing",
+      "Focus areas: 5083/5086 marine-grade aluminum vessels, technical sales, production coordination, QC & after-sales",
+      "Hands-on vessel exposure: oil products tanker (MT Mercantile 14), fishing vessel, 60+ vessel dockyard fleet",
+      "Fluent across 5 languages incl. Chinese for seamless shipyard-to-client communication",
+      "Career goal: 5–10-year commitment | Availability: Immediate (China & international)"
+    ]
+  },
+  skills: {
+    title: "Core Technical & Industry Competencies",
+    bullets: [
+      "Marine vessel operations, dockyard maintenance & propulsion fundamentals",
+      "Mechanical design, welding exposure, BOM/CAD alignment & technical documentation",
+      "5083/5086 aluminum boatbuilding application focus (transferable manufacturing skills)",
+      "Quality inspection, factory audit support & regulatory compliance",
+      "International B2B technical sales, overseas customer development & after-sales support"
+    ]
+  },
+  education: {
+    title: "Verified Education",
+    bullets: [
+      "B.Eng. Mechanical Design, Manufacturing & Automation — Liaoning Technical University, China (Attested)",
+      "Diploma in Engineering (Marine Technology) — Bangladesh, 4 years (Education Board & Chinese Embassy attested)"
+    ]
+  },
+  objective: {
+    title: "Career Objective & Availability",
+    bullets: [
+      "Target: 5–10-year career with an established international boatbuilding or marine manufacturing company",
+      "Roles: Overseas Technical Sales, Business Development, Production Coordination, QC, or After-Sales Support",
+      "Availability: Immediately available for full-time opportunities in China or international markets"
+    ]
+  }
+};
+
 function applyLanguage(lang) {
   const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
   document.documentElement.lang = lang;
@@ -114,30 +180,77 @@ function applyLanguage(lang) {
   });
 }
 
-// Smart HR single-section print helper
-function printSection(sectionId, title) {
-  const el = document.getElementById(sectionId);
-  if (!el) return;
-  const win = window.open("", "_blank", "width=850,height=700");
+function getHrSummaryForPage(sectionId) {
+  const isEvPage = window.location.pathname.toUpperCase().includes("/EV/");
+  if (isEvPage) {
+    if (sectionId === "summary") {
+      return {
+        title: "Automotive & EV — Executive Summary",
+        bullets: [
+          "Mechanical Engineer (B.Eng., Liaoning Technical University) + Marine Engineering Diploma",
+          "Experience in Chinese EV/manufacturing environments, BOM/CAD alignment, factory audits & B2B trade",
+          "Commercial vehicle diagnostics & troubleshooting background (Akij Motors)",
+          "5-language communication incl. Chinese for OEM, supplier & overseas client alignment"
+        ]
+      };
+    }
+    if (sectionId === "skills") {
+      return {
+        title: "EV & Manufacturing Competencies",
+        bullets: [
+          "EV & commercial vehicle engineering fundamentals, diagnostics & technical troubleshooting",
+          "BOM/CAD coordination, production alignment, technical documentation & compliance",
+          "Quality assurance, factory audit support & international B2B sales/market development"
+        ]
+      };
+    }
+  }
+  return HR_SUMMARIES[sectionId] || null;
+}
+
+function printSection(sectionId, fallbackTitle) {
+  const summary = getHrSummaryForPage(sectionId);
+  let bodyHtml = "";
+
+  if (summary) {
+    bodyHtml = `
+      <h2>${summary.title}</h2>
+      <ul class="hr-list">
+        ${summary.bullets.map(item => `<li>${item}</li>`).join("")}
+      </ul>
+    `;
+  } else {
+    const el = document.getElementById(sectionId);
+    if (!el) return;
+    bodyHtml = `<h2>${fallbackTitle || "Section Summary"}</h2>` + el.innerHTML;
+  }
+
+  const win = window.open("", "_blank", "width=820,height=650");
+  if (!win) return;
   win.document.write(`
     <!DOCTYPE html><html><head><meta charset="UTF-8">
-    <title>MD Nadim Mahmud Jewel — ${title}</title>
+    <title>MD Nadim Mahmud Jewel — HR Brief</title>
     <style>
-      body { font-family: Arial, sans-serif; color: #111; line-height: 1.6; margin: 36px; }
-      .hr-head { border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 20px; }
-      .hr-head h1 { margin: 0; font-size: 22px; }
-      .hr-head p { margin: 4px 0 0; font-size: 13px; color: #444; }
-      h2 { font-size: 18px; color: #0f172a; margin-top: 0; }
-      h3 { font-size: 15px; margin-bottom: 4px; }
-      .date { color: #059669; font-size: 12px; font-weight: bold; }
+      body { font-family: Arial, sans-serif; color: #111; line-height: 1.55; margin: 36px; }
+      .hr-head { border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+      .hr-head h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
+      .hr-head p { margin: 3px 0 0; font-size: 12px; color: #444; }
+      .hr-tag { font-size: 11px; font-weight: bold; color: #0284c7; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+      h2 { font-size: 16px; color: #0f172a; margin: 0 0 12px; border-left: 4px solid #0284c7; padding-left: 10px; }
+      .hr-list { padding-left: 18px; margin: 0; }
+      .hr-list li { margin-bottom: 8px; font-size: 14px; }
+      .hr-foot { margin-top: 28px; padding-top: 10px; border-top: 1px solid #ddd; font-size: 11px; color: #666; }
       .no-print, button { display: none !important; }
-      img { max-width: 220px; border-radius: 6px; margin: 6px; }
     </style></head><body>
     <div class="hr-head">
-      <h1>MD NADIM MAHMUD JEWEL</h1>
-      <p>Marine & Mechanical Engineer | Email: ${CONTACT_INFO.email} | Phone/WhatsApp: ${CONTACT_INFO.phone}</p>
+      <div>
+        <h1>MD NADIM MAHMUD JEWEL</h1>
+        <p>Marine &amp; Mechanical Engineer | Email: ${CONTACT_INFO.email} | Phone/WhatsApp: ${CONTACT_INFO.phone}</p>
+      </div>
+      <div class="hr-tag">HR Quick Summary</div>
     </div>
-    ${el.innerHTML}
+    ${bodyHtml}
+    <div class="hr-foot">Full portfolio &amp; verified certificates: ${window.location.origin}/NADIM-PORTFOLIO/</div>
     </body></html>
   `);
   win.document.close();
@@ -151,7 +264,9 @@ document.addEventListener("DOMContentLoaded", () => {
     el.textContent = CONTACT_INFO.email;
     if (el.tagName === "A") el.href = "mailto:" + CONTACT_INFO.email;
   });
-  document.querySelectorAll("[data-contact='phone']").forEach(el => el.textContent = CONTACT_INFO.phone);
+  document.querySelectorAll("[data-contact='phone']").forEach(el => {
+    el.textContent = CONTACT_INFO.phone;
+  });
   document.querySelectorAll("[data-contact='linkedin']").forEach(el => {
     if (el.tagName === "A") el.href = CONTACT_INFO.linkedin;
     else el.textContent = CONTACT_INFO.linkedin;
