@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="MD Nadim Mahmud Jewel — Marine and Mechanical Engineer specializing in EV manufacturing, marine engineering, international technical sales and manufacturing.">
+<title>MD Nadim Mahmud Jewel | Engineering Portfolio</title>
+
+<style>
+:root {
+  --bg: #08111f;
+  --surface: #101d2d;
+  --surface2: #142438;
+  --silver: #c5d0dc;
+  --muted: #91a2b7;
+  --white: #f4f7fb;
+  --accent: #55c7d9;
+  --line: rgba(190,210,230,.15);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; text-decoration: none; }
+.container { width: min(1120px, 90%); margin: auto; }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,17,31,.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo { font-weight: 800; letter-spacing: 1px; }
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 25px; font-size: 14px; color: var(--silver); }
+.nav-links a:hover { color: var(--accent); }
+
+.hero {
+  padding: 95px 0 85px;
+  background:
+    radial-gradient(ellipse at 75% 30%, rgba(45,119,155,.20), transparent 45%),
+    linear-gradient(130deg,#08111f,#10253b 60%,#08111f);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.5fr .8fr;
+  align-items: center;
+  gap: 55px;
+}
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(38px,6vw,68px);
+  line-height: 1.1;
+  margin: 18px 0;
+  letter-spacing: -2px;
+}
+h1 span { color: var(--silver); }
+.hero h2 {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.hero p { color: var(--silver); max-width: 690px; }
+.hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: .2s;
+  border: 1px solid var(--accent);
+}
+.btn-primary { background: var(--accent); color: #07131d; }
+.btn-outline { color: var(--accent); }
+.btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+.profile-frame {
+  width: min(300px,100%);
+  aspect-ratio: 4/5;
+  margin: auto;
+  border: 1px solid rgba(85,199,217,.6);
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(145deg,#1c3b52,#101d2d);
+  box-shadow: 0 20px 70px rgba(0,0,0,.4);
+}
+.profile-frame img { width: 100%; height: 100%; object-fit: cover; }
+.profile-fallback {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 68px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
+  padding: 28px 0;
+}
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+.stat strong { display: block; font-size: 27px; color: var(--accent); }
+.stat span { font-size: 12px; color: var(--muted); }
+
+section { padding: 75px 0; }
+.section-heading { margin-bottom: 35px; }
+.section-heading h2 { font-size: clamp(27px,4vw,38px); }
+.section-heading p { color: var(--muted); margin-top: 8px; }
+
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 25px;
+}
+.industry-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 390px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(145deg,var(--surface2),var(--surface));
+  transition: .25s;
+}
+.industry-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-5px);
+}
+.industry-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(85,199,217,.10);
+  color: var(--accent);
+  margin-bottom: 23px;
+}
+.industry-icon svg { width: 38px; height: 38px; }
+.industry-card h3 { font-size: 25px; margin-bottom: 12px; }
+.industry-card p { color: var(--muted); margin-bottom: 20px; }
+.industry-card ul {
+  list-style: none;
+  color: var(--silver);
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+.industry-card li { margin: 6px 0; }
+.industry-card li::before { content: "✓  "; color: var(--accent); }
+.industry-card .btn { margin-top: auto; text-align: center; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.about-text { color: var(--silver); }
+.skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.skill {
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--silver);
+}
+
+.timeline { border-left: 2px solid var(--accent); padding-left: 25px; }
+.timeline-item { position: relative; margin-bottom: 27px; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.timeline-item h3 { font-size: 17px; }
+.timeline-item time { color: var(--accent); font-size: 13px; }
+.timeline-item p { color: var(--muted); font-size: 14px; }
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+}
+.education-card {
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.education-card h3 { color: var(--accent); margin: 8px 0; }
+.education-card p { color: var(--muted); font-size: 14px; }
+
+.contact-box {
+  text-align: center;
+  padding: 45px 25px;
+  background: linear-gradient(130deg,#132b40,#0d1a2a);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.contact-box p { color: var(--silver); margin: 12px 0 25px; }
+.contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.contact-links a { color: var(--accent); font-size: 14px; }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+footer a { color: var(--accent); }
+
+@media(max-width:750px) {
+  .hero-grid,.about-grid { grid-template-columns: 1fr; }
+  .hero { padding: 65px 0; }
+  .profile-frame { width: 220px; }
+  .stats { grid-template-columns: repeat(2,1fr); }
+  .industry-grid,.education-grid { grid-template-columns: 1fr; }
+  .nav-links { gap: 12px; font-size: 12px; }
+  .nav-inner { min-height: 65px; }
+}
+@media(max-width:420px) {
+  .nav-links a:nth-child(2) { display:none; }
+  .hero-buttons .btn { width: 100%; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="#">NADIM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#industries">Industries</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Professional Engineering Portfolio</div>
+      <h1>MD NADIM<br><span>MAHMUD JEWEL</span></h1>
+      <h2>Marine & Mechanical Engineer</h2>
+      <p>
+        Engineering Across Marine, Mobility & Manufacturing.
+        Combining marine engineering foundations, mechanical
+        manufacturing knowledge and international B2B trade
+        experience to connect technical solutions with global markets.
+      </p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#industries">Explore My Resumes →</a>
+        <a class="btn btn-outline" href="#contact">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="profile-frame">
+      <img src="assets/profile.jpg"
+           alt="MD Nadim Mahmud Jewel"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+      <div class="profile-fallback" style="display:none;">NJ</div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="container">
+  <div class="stats">
+    <div class="stat"><strong>2</strong><span>Engineering Qualifications</span></div>
+    <div class="stat"><strong>5</strong><span>Languages</span></div>
+    <div class="stat"><strong>4.26</strong><span>Practice GPA / 4.5</span></div>
+    <div class="stat"><strong>2016–26</strong><span>Professional Timeline</span></div>
+  </div>
+</div>
+
+<section id="industries">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Career Specializations</div>
+      <h2>Explore My Professional Resumes</h2>
+      <p>Two industry-focused career profiles. One professional identity.</p>
+    </div>
+
+    <div class="industry-grid">
+
+      <article class="industry-card">
+        <div class="industry-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14l-1.5-7h-11L5 17Z"/>
+            <path d="M8 10V6h8v4M8 17v2m8-2v2M3 19h18"/>
+            <path d="m12 2-2 4h4l-2 4"/>
+          </svg>
+        </div>
+        <div class="eyebrow">Industry 01</div>
+        <h3>EV & Automotive Engineering</h3>
+        <p>
+          Mechanical engineering, new energy manufacturing,
+          commercial vehicle diagnostics, EV components,
+          technical product coordination and international trade.
+        </p>
+        <ul>
+          <li>Electric vehicle manufacturing</li>
+          <li>LFP batteries, motors and components</li>
+          <li>CAD, BOM and production coordination</li>
+          <li>Overseas technical sales and B2B exports</li>
+          <li>Quality, compliance and after-sales support</li>
+        </ul>
+        <a class="btn btn-outline" href="ev/">Explore EV Resume →</a>
+      </article>
+
+      <article class="industry-card">
+        <div class="industry-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 16h18l-3 5H7l-4-5Z"/>
+            <path d="M7 16V8h10v8M12 8V3M12 3l5 5"/>
+            <path d="M3 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1"/>
+          </svg>
+        </div>
+        <div class="eyebrow">Industry 02</div>
+        <h3>Marine & Boatbuilding Engineering</h3>
+        <p>
+          Marine operations, vessel maintenance, propulsion,
+          dockyard engineering and mechanical manufacturing
+          knowledge applied to aluminum boats and yachts.
+        </p>
+        <ul>
+          <li>Marine engineering and vessel operations</li>
+          <li>Aluminum 5083 / 5086 boatbuilding</li>
+          <li>Workboats, commercial craft and yachts</li>
+          <li>Propulsion and mechanical systems</li>
+          <li>Technical sales, after-sales and production QC</li>
+        </ul>
+        <a class="btn btn-outline" href="marine/">Explore Marine Resume →</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:#0b1726;">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Professional Overview</div>
+      <h2>About My Engineering Background</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          My professional foundation combines marine engineering
+          education and field experience in Bangladesh with
+          mechanical engineering education and manufacturing
+          and international trade experience in China.
+        </p>
+        <br>
+        <p>
+          My experience includes dockyard maintenance across
+          a 59-vessel fleet, marine and automotive technical
+          support, manufacturing operations, technical
+          documentation, BOM coordination, overseas buyer
+          communication, factory audits and export compliance.
+        </p>
+        <br>
+        <p>
+          I aim to contribute to companies that value practical
+          engineering understanding, manufacturing quality and
+          effective international customer relationships.
+        </p>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:17px;">Technical & Professional Skills</h3>
+        <div class="skill-list">
+          <span class="skill">Marine Engineering</span>
+          <span class="skill">Mechanical Design</span>
+          <span class="skill">Manufacturing</span>
+          <span class="skill">Propulsion Systems</span>
+          <span class="skill">Welding Exposure</span>
+          <span class="skill">CAD / SolidWorks</span>
+          <span class="skill">BOM Coordination</span>
+          <span class="skill">EV Components</span>
+          <span class="skill">LFP Batteries</span>
+          <span class="skill">Vehicle Diagnostics</span>
+          <span class="skill">Quality Assurance</span>
+          <span class="skill">Export Compliance</span>
+          <span class="skill">B2B International Trade</span>
+          <span class="skill">After-Sales Support</span>
+        </div>
+        <h3 style="margin:25px 0 12px;">Languages</h3>
+        <p style="color:var(--silver);font-size:14px;">
+          English · Chinese · Bangla · Hindi · Urdu
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Career History</div>
+      <h2>Professional Experience</h2>
+      <p>A selection of experience across engineering, manufacturing and international trade.</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <time>June – August 2026</time>
+        <h3>Foreign Trade Manager</h3>
+        <p>Fengxian Shijixing New Energy Technology Co., Ltd. · Jiangsu, China</p>
+      </div>
+
+      <div class="timeline-item">
+        <time>April 2025 – June 2026</time>
+        <h3>International Trade Manager</h3>
+        <p>Shandong Leimai New Energy Vehicle Industry Co., Ltd. · Shandong, China</p>
+      </div>
+
+      <div class="timeline-item">
+        <time>March 2024 – March 2025</time>
+        <h3>Foreign Trade Manager</h3>
+        <p>Anhui Lingyuntong International Trade Co., Ltd. · Anhui, China</p>
+      </div>
+
+      <div class="timeline-item">
+        <time>December 2022 – February 2024</time>
+        <h3>Technical & Operations Role – New Energy Sector</h3>
+        <p>Hunan Beite New Energy Technology Co., Ltd. · Hunan, China</p>
+      </div>
+
+      <div class="timeline-item">
+        <time>August 2017 – March 2019</time>
+        <h3>Executive Service Engineer</h3>
+        <p>Akij Motors (AKIJ Group) · Bangladesh</p>
+      </div>
+
+      <div class="timeline-item">
+        <time>August 2016 – July 2017</time>
+        <h3>Junior Marine Engineer</h3>
+        <p>Meghna Shipbuilders & Dockyard Ltd. · Bangladesh</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="education" style="background:#0b1726;">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Academic Foundation</div>
+      <h2>Education & Qualifications</h2>
+    </div>
+
+    <div class="education-grid">
+      <article class="education-card">
+        <div class="eyebrow">2019 – 2023 · China</div>
+        <h3>B.Eng. in Mechanical Design, Manufacturing & Automation</h3>
+        <p>Liaoning Technical University</p>
+        <p>Specialized GPA: 3.54 / 4.5</p>
+        <p>Practice GPA: 4.26 / 4.5 · 154.5 Credits</p>
+        <p>University Academic Scholarship</p>
+      </article>
+
+      <article class="education-card">
+        <div class="eyebrow">2012 – 2017 · Bangladesh</div>
+        <h3>4-Year Diploma in Engineering (Marine Technology)</h3>
+        <p>Mangrove Institute of Science and Technology, Khulna</p>
+        <p>Bangladesh Technical Education Board</p>
+        <p>CGPA: 3.40 / 4.00 · First Class</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div class="eyebrow">Professional Opportunities</div>
+      <h2>Let's Connect</h2>
+      <p>
+        Open to long-term engineering, technical sales,
+        manufacturing and international business opportunities
+        in China and global markets.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:nadimmahmudnmj@outlook.com">Email Me</a>
+        <a href="https://wa.me/8618841800421" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://github.com/NMJEWEL" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p style="margin-top:20px;font-size:13px;">
+        WeChat: nmjewel
+      </p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 MD Nadim Mahmud Jewel · Marine & Mechanical Engineering
+    <br>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
