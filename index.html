@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,12 +12,23 @@
 <header>
   <nav class="container">
     <a class="logo" href="index.html">NADIM<span>.</span></a>
-    <div class="navlinks">
-      <a href="#about">About</a>
-      <a href="#careers">My Resumes</a>
-      <a href="#experience">Experience</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#contact">Contact</a>
+    <div class="nav-right">
+      <div class="navlinks">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#careers" data-i18n="nav_careers">Resumes</a>
+        <a href="#experience" data-i18n="nav_exp">Experience</a>
+        <a href="#credentials" data-i18n="nav_creds">Credentials</a>
+        <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </div>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="zh">中文</option>
+        <option value="fr">FR</option>
+        <option value="it">IT</option>
+        <option value="es">ES</option>
+        <option value="de">DE</option>
+      </select>
     </div>
   </nav>
 </header>
@@ -27,17 +37,13 @@
 <section class="hero">
 <div class="container hero-grid">
   <div>
-    <div class="eyebrow">Marine & Mechanical Engineering | International Business</div>
+    <div class="eyebrow" data-i18n="hero_eyebrow">Marine & Mechanical Engineering | International Business</div>
     <h1>MD NADIM<br><span class="highlight">MAHMUD JEWEL</span></h1>
-    <h3>Engineering Across Mobility, Marine & Manufacturing</h3>
-    <p>
-      A dual-qualified Marine and Mechanical Engineering professional
-      combining practical marine operations, mechanical manufacturing,
-      EV industry exposure and international B2B trade experience.
-    </p>
+    <h3 data-i18n="hero_sub">Engineering Across Mobility, Marine & Manufacturing</h3>
+    <p data-i18n="hero_desc">Dual-qualified Marine and Mechanical Engineering professional combining vessel operations, mechanical manufacturing, EV industry exposure, and international B2B trade.</p>
     <div class="buttons">
-      <a class="btn" href="#careers">Explore My Resumes</a>
-      <a class="btn secondary" href="#contact">Contact Me</a>
+      <a class="btn" href="#careers" data-i18n="btn_explore">Explore My Resumes</a>
+      <a class="btn secondary" href="#contact" data-i18n="btn_contact">Contact Me</a>
     </div>
     <div class="tags">
       <span class="tag">Marine Engineering</span>
@@ -47,199 +53,135 @@
       <span class="tag">Chinese Language</span>
     </div>
   </div>
-  <div>
-    <img class="profile" src="assets/Nadim_Mahmud.png"
-         alt="Nadim Mahmud - Professional portrait">
+  <div class="profile-wrap">
+    <img class="profile" src="Nadim_Mahmud.png" alt="Nadim Mahmud Jewel">
   </div>
 </div>
 </section>
 
-<section id="about">
+<section id="about" class="reveal">
 <div class="container">
-  <div class="section-intro">
-    <div class="eyebrow">Professional Overview</div>
-    <h2>Engineering Knowledge. Industrial Experience. Global Perspective.</h2>
-    <p>
-      My professional journey connects marine engineering, mechanical
-      design and manufacturing, industrial troubleshooting, overseas
-      business development and cross-border technical coordination.
-      I aim to contribute to companies developing practical,
-      reliable and sustainable transportation solutions.
-    </p>
+  <div class="section-head">
+    <div class="section-intro">
+      <div class="eyebrow">Professional Overview</div>
+      <h2>Engineering Knowledge. Industrial Experience. Global Perspective.</h2>
+    </div>
+    <button class="btn secondary sm no-print" onclick="printSection('about','Overview')" data-i18n="print_section">Print Section (HR)</button>
   </div>
   <div class="grid">
-    <div class="card">
-      <h3>Marine Foundation</h3>
-      <p>Sea service, vessel maintenance, dockyard operations,
-      propulsion-related exposure and fleet technical support.</p>
-    </div>
-    <div class="card">
-      <h3>Mechanical & Manufacturing</h3>
-      <p>Mechanical design, manufacturing coordination, BOM/CAD
-      alignment, technical documentation and quality activities.</p>
-    </div>
-    <div class="card">
-      <h3>International Business</h3>
-      <p>Cross-border B2B trade, customer communication,
-      supplier coordination and overseas market research.</p>
-    </div>
-    <div class="card">
-      <h3>Multilingual Communication</h3>
-      <p>Communication across five languages, including Chinese,
-      supporting international manufacturing and business teams.</p>
-    </div>
+    <div class="card"><h3>Marine Foundation</h3><p>Sea service, vessel maintenance, dockyard operations, propulsion-related exposure and fleet technical support.</p></div>
+    <div class="card"><h3>Mechanical & Manufacturing</h3><p>Mechanical design, manufacturing coordination, BOM/CAD alignment, technical documentation and quality activities.</p></div>
+    <div class="card"><h3>International Business</h3><p>Cross-border B2B trade, customer communication, supplier coordination and overseas market research.</p></div>
+    <div class="card"><h3>Multilingual Communication</h3><p>Communication across five languages, including Chinese, supporting international manufacturing and business teams.</p></div>
   </div>
 </div>
 </section>
 
-<section id="careers">
+<section id="careers" class="reveal">
 <div class="container">
   <div class="section-intro">
     <div class="eyebrow">Choose Your Industry</div>
-    <h2>Two Specialized Professional Resumes</h2>
-    <p>Each resume presents the relevant experience, technical
-    strengths and career direction for its respective industry.</p>
+    <h2 data-i18n="careers_title">Two Specialized Professional Resumes</h2>
   </div>
-
   <div class="grid">
     <article class="card">
-      <img class="card-photo" src="assets/Nadim_Mahmud.png"
-           alt="Nadim Mahmud - Automotive profile">
+      <img class="card-photo" src="Nadim_Mahmud.png" alt="Automotive & EV Profile">
       <div class="eyebrow">Career Profile 01</div>
       <h2>Automotive & EV Industry</h2>
-      <p>
-        Mechanical engineering, electric vehicle manufacturing,
-        vehicle diagnostics, production coordination, technical
-        sales and international market development.
-      </p>
-      <div class="tags">
-        <span class="tag">Electric Vehicles</span>
-        <span class="tag">Manufacturing</span>
-        <span class="tag">Technical Sales</span>
-        <span class="tag">Quality</span>
-      </div>
+      <p>Mechanical engineering, electric vehicle manufacturing, vehicle diagnostics, production coordination, technical sales and international market development.</p>
       <div class="buttons">
-        <a class="btn" href="ev/index.html">View EV Resume →</a>
+        <a class="btn" href="EV/index.html" data-i18n="ev_btn">View EV Resume →</a>
       </div>
     </article>
 
     <article class="card">
-      <img class="card-photo" src="assets/Md_NADIM_MAHMUD.png"
-           alt="Nadim Mahmud - Marine profile">
+      <img class="card-photo" src="Md_NADIM_MAHMUD.png" alt="Marine Profile">
       <div class="eyebrow">Career Profile 02</div>
       <h2>Marine, Boat & Yacht Industry</h2>
-      <p>
-        Marine engineering, vessel operations, dockyard maintenance,
-        propulsion systems, aluminum boatbuilding, workboats,
-        yachts and overseas technical support.
-      </p>
-      <div class="tags">
-        <span class="tag">Marine Engineering</span>
-        <span class="tag">Boatbuilding</span>
-        <span class="tag">Workboats</span>
-        <span class="tag">Yachts</span>
-      </div>
+      <p>Marine engineering, vessel operations, dockyard maintenance, propulsion systems, aluminum boatbuilding, workboats, yachts and overseas technical support.</p>
       <div class="buttons">
-        <a class="btn" href="marine/index.html">View Marine Resume →</a>
+        <a class="btn" href="marine/index.html" data-i18n="marine_btn">View Marine Resume →</a>
       </div>
     </article>
   </div>
 </div>
 </section>
 
-<section id="experience">
+<section id="experience" class="reveal">
 <div class="container">
-  <div class="eyebrow">Professional Journey</div>
-  <h2>Experience Across Industries</h2>
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Professional Journey</div>
+      <h2>Experience Across Industries</h2>
+    </div>
+    <button class="btn secondary sm no-print" onclick="printSection('experience','Experience')" data-i18n="print_section">Print Section (HR)</button>
+  </div>
   <div class="grid">
-    <div class="card">
-      <h3>Marine Operations & Dockyard</h3>
-      <p>Approximately four months as a trainee engineer on an oil
-      products tanker, approximately four months on a fishing vessel,
-      and 1.2 years of dockyard engineering experience supporting
-      a fleet of more than 60 vessels.</p>
-    </div>
-    <div class="card">
-      <h3>Automotive Diagnostics</h3>
-      <p>Commercial vehicle diagnostics and technical troubleshooting
-      experience at Akij Motors.</p>
-    </div>
-    <div class="card">
-      <h3>Chinese Manufacturing & Trade</h3>
-      <p>Foreign trade, technical documentation, BOM/CAD coordination,
-      manufacturing audits and compliance-related activities.</p>
-    </div>
-    <div class="card">
-      <h3>International Market Exposure</h3>
-      <p>Cross-border customer communication, overseas research,
-      business meetings and international commercial coordination.</p>
-    </div>
+    <div class="card"><h3>Marine Operations & Dockyard</h3><p>4 months as trainee engineer on an oil products tanker (MT Mercantile 14), 4 months on a fishing vessel, and 1.2 years of dockyard engineering supporting 60+ vessels.</p></div>
+    <div class="card"><h3>Automotive Diagnostics</h3><p>Commercial vehicle diagnostics and technical troubleshooting experience at Akij Motors.</p></div>
+    <div class="card"><h3>Chinese Manufacturing & Trade</h3><p>Foreign trade, technical documentation, BOM/CAD coordination, manufacturing audits and compliance activities.</p></div>
+    <div class="card"><h3>International Market Exposure</h3><p>Cross-border customer communication, overseas research, business meetings and international commercial coordination.</p></div>
   </div>
 </div>
 </section>
 
-<section id="gallery">
+<section id="credentials" class="reveal">
+<div class="container">
+  <div class="section-head">
+    <div class="section-intro">
+      <div class="eyebrow">Verified Documents</div>
+      <h2 data-i18n="creds_title">Verified Degrees & Official Credentials</h2>
+      <p data-i18n="creds_desc">Click any certificate to inspect full-size. Bangladeshi Marine Diploma includes Education Board & Chinese Embassy attestation.</p>
+    </div>
+    <button class="btn secondary sm no-print" onclick="printSection('credentials','Credentials')" data-i18n="print_section">Print Section (HR)</button>
+  </div>
+  <div class="gallery">
+    <figure><img src="1.jpg" alt="Marine Engineering Diploma"><figcaption>Bangladeshi Diploma in Marine Engineering (Front)</figcaption></figure>
+    <figure><img src="11.jpg" alt="Education Board and Chinese Embassy Attestation"><figcaption>Education Board & Chinese Embassy Attestation</figcaption></figure>
+    <figure><img src="2.jpg" alt="Chinese Degree Credential"><figcaption>Chinese B.Eng. Degree & Credentials</figcaption></figure>
+    <figure><img src="3.jpg" alt="Honorary Credential"><figcaption>Honorary Certificate / Academic Credential</figcaption></figure>
+    <figure><img src="4.jpg" alt="Honorary Credential"><figcaption>Honorary Certificate / Academic Credential</figcaption></figure>
+    <figure><img src="5.jpg" alt="Honorary Credential"><figcaption>Honorary Certificate / Academic Credential</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section id="gallery" class="reveal">
 <div class="container">
   <div class="eyebrow">Industrial & International Exposure</div>
-  <h2>Professional Gallery</h2>
-  <p>Selected moments from research, manufacturing and international
-  business activities.</p>
+  <h2 data-i18n="gallery_title">Professional Gallery</h2>
   <div class="gallery">
-    <figure>
-      <img src="assets/ev_factory_office.jpg" alt="EV factory and office">
-      <figcaption>EV Manufacturing Environment</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/bdresearch.jpg" alt="Bangladesh research">
-      <figcaption>Bangladesh Market Research</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/cambodia_roadside_research.jpg" alt="Cambodia field research">
-      <figcaption>Overseas Field Research</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/cambodiaroadsideresearch2.jpg" alt="Cambodia roadside research">
-      <figcaption>Market & Roadside Research</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/meetingwithforeignclientandchinesegovleader.jpg" alt="International business meeting">
-      <figcaption>International Business Meeting</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/cambodiatour.jpg" alt="Cambodia journey">
-      <figcaption>Cambodia Professional Journey</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/milan.jpg" alt="Milan international exhibition">
-      <figcaption>International Exhibition</figcaption>
-    </figure>
+    <figure><img src="ev_factory_office.jpg" alt="EV factory and office"><figcaption>EV Manufacturing Environment</figcaption></figure>
+    <figure><img src="bdresearch.JPG" alt="Bangladesh research"><figcaption>Bangladesh Market Research</figcaption></figure>
+    <figure><img src="cambodia_roadside_research.jpg" alt="Cambodia field research"><figcaption>Overseas Field Research</figcaption></figure>
+    <figure><img src="cambodiaroadsideresearch2.jpg" alt="Cambodia roadside research"><figcaption>Market & Roadside Research</figcaption></figure>
+    <figure><img src="meetingwithforeignclientandchinesegovleader.jpg" alt="International business meeting"><figcaption>International Business Meeting</figcaption></figure>
+    <figure><img src="cambodiatour.jpg" alt="Cambodia journey"><figcaption>Cambodia Professional Journey</figcaption></figure>
+    <figure><img src="milan.jpg" alt="Milan international exhibition"><figcaption>International Exhibition</figcaption></figure>
   </div>
 </div>
 </section>
 
-<section id="contact">
+<section id="contact" class="reveal">
 <div class="container">
   <div class="eyebrow">Let's Connect</div>
   <h2>Open to International Opportunities</h2>
-  <p>
-    Interested in long-term opportunities in EV manufacturing,
-    marine engineering, aluminum boatbuilding, technical sales,
-    production support and international business development.
-  </p>
+  <p>Email: <strong data-contact="email"></strong> · Phone / WhatsApp: <strong data-contact="phone"></strong></p>
   <div class="buttons">
-    <a class="btn" href="mailto:YOUR_EMAIL@example.com">Email Me</a>
-    <a class="btn secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" data-contact="email" href="#">Email Me</a>
+    <a class="btn secondary" data-contact="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
   </div>
-  <p>Replace the example email and LinkedIn link with your actual details.</p>
 </div>
 </section>
 </main>
 
-<footer>
-<div class="container">
-  © 2026 MD Nadim Mahmud Jewel · Professional Engineering Portfolio
-</div>
-</footer>
+<footer><div class="container">© 2026 MD Nadim Mahmud Jewel · Professional Engineering Portfolio</div></footer>
 
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCap"></div>
+</div>
+<script src="assets/app.js"></script>
 </body>
 </html>
