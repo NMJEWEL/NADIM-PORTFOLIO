@@ -1,719 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nadim Mahmud Jewel | Mechanical & Marine Engineer • International Trade</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #070b14;
-      --bg-card: rgba(15, 23, 42, 0.78);
-      --border: rgba(56, 189, 248, 0.22);
-      --accent: #38bdf8;
-      --accent-2: #22d3ee;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --gold: #fbbf24;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* Animated Network Background Canvas */
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      background: radial-gradient(circle at 20% 20%, #0f1c36 0%, #070b14 55%, #04070d 100%);
-    }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.4px;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .brand span { color: var(--accent); }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-    nav a:hover { color: var(--accent); }
-
-    /* Layout Helpers */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 64px 20px;
-    }
-    .section-title {
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-title::before {
-      content: "";
-      width: 6px;
-      height: 26px;
-      border-radius: 99px;
-      background: linear-gradient(180deg, var(--accent), var(--accent-2));
-    }
-    .section-sub {
-      color: var(--muted);
-      margin-bottom: 30px;
-      max-width: 720px;
-    }
-
-    /* Glass Cards */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      backdrop-filter: blur(10px);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.55);
-    }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 36px;
-      align-items: center;
-      padding-top: 56px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      margin-bottom: 16px;
-    }
-    .hero h1 {
-      font-size: clamp(2.1rem, 4vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-    .hero h1 span {
-      background: linear-gradient(90deg, #38bdf8, #22d3ee, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      color: var(--muted);
-      font-size: 1.02rem;
-      margin-bottom: 24px;
-      max-width: 600px;
-    }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #0284c7);
-      color: #031320;
-    }
-    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: rgba(255,255,255,0.03);
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-
-    .hero-photo-card {
-      text-align: center;
-      padding: 18px;
-    }
-    .hero-photo-card img {
-      width: 100%;
-      max-width: 320px;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 2px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-    }
-    .hero-mini-photos {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .hero-mini-photos img {
-      width: 60px;
-      height: 60px;
-      border-radius: 10px;
-      object-fit: cover;
-      cursor: pointer;
-    }
-
-    /* Quick Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 36px;
-    }
-    .stat { text-align: center; padding: 18px; }
-    .stat h3 { font-size: 1.45rem; color: var(--accent); font-weight: 800; }
-    .stat p { font-size: 0.85rem; color: var(--muted); }
-
-    /* Timeline */
-    .timeline {
-      display: grid;
-      gap: 18px;
-    }
-    .job-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .job-head h3 { font-size: 1.12rem; color: var(--text); }
-    .job-date {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(56,189,248,0.1);
-      padding: 4px 10px;
-      border-radius: 999px;
-      height: fit-content;
-    }
-    .job-company {
-      color: #cbd5e1;
-      font-weight: 600;
-      font-size: 0.94rem;
-      margin-bottom: 8px;
-    }
-    .card p.desc { color: var(--muted); font-size: 0.92rem; }
-
-    /* Grids for Credentials & Gallery */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-    .media-card {
-      padding: 12px;
-      cursor: pointer;
-    }
-    .media-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-      margin-bottom: 10px;
-      background: #0f172a;
-    }
-    .media-card.cert img {
-      object-fit: contain;
-      background: #0b1222;
-      height: 250px;
-    }
-    .media-card h4 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .media-card p {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .tag-gold {
-      color: var(--gold);
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      display: inline-block;
-      margin-bottom: 4px;
-    }
-
-    /* Filter Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-    .tab-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.7);
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-    .tab-btn.active, .tab-btn:hover {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.92);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 999;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox-inner {
-      max-width: 960px;
-      width: 100%;
-      text-align: center;
-    }
-    .lightbox img {
-      max-width: 100%;
-      max-height: 78vh;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    .lightbox-caption {
-      margin-top: 12px;
-      color: #e2e8f0;
-      font-size: 0.95rem;
-    }
-    .lightbox-close {
-      position: absolute;
-      top: 18px;
-      right: 26px;
-      font-size: 2rem;
-      color: #fff;
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 28px 20px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      background: rgba(7, 11, 20, 0.65);
-    }
-
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; text-align: center; }
-      .hero p { margin-inline: auto; }
-      .btn-row { justify-content: center; }
-      .stats-grid, .grid-3 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-      .stats-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      nav { gap: 12px; font-size: 0.85rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadim Mahmud Jewel | Marine & Mechanical Engineering Portfolio</title>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-  <canvas id="bg-canvas"></canvas>
-
-  <header>
-    <div class="nav-wrap">
-      <a href="#top" class="brand">NADIM MAHMUD <span>JEWEL</span></a>
-      <nav>
-        <a href="#experience">Experience</a>
-        <a href="#credentials">Certificates</a>
-        <a href="#gallery">Field Gallery</a>
-        <a href="#references">References</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<header>
+<nav class="container">
+  <a class="logo" href="#top">NADIM<span>.</span></a>
+  <div class="nav-right">
+    <div class="navlinks">
+      <a href="#careers" data-i18n="nav_careers">Resumes</a>
+      <a href="#credentials" data-i18n="nav_creds">Credentials</a>
+      <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
     </div>
-  </header>
-
-  <main id="top">
-    <!-- Hero -->
-    <section class="container hero">
-      <div>
-        <span class="badge">Mechanical &amp; Marine Engineer • Global Trade</span>
-        <h1>Hi, I'm <span>Nadim Mahmud Jewel</span></h1>
-        <p>
-          B.Eng. in Mechanical Engineering (Liaoning Technical University, China) &amp; Marine Engineering Diploma graduate (Bangladesh).
-          Bridging overseas buyer requirements with R&amp;D, technical BOM alignment, new energy EVs, LFP battery systems, and international B2B trade.
-        </p>
-        <div class="btn-row">
-          <a href="#credentials" class="btn btn-primary">View Certificates</a>
-          <a href="#gallery" class="btn btn-outline">Field Research Gallery</a>
-          <a href="#contact" class="btn btn-outline">Contact Me</a>
-        </div>
-      </div>
-      <div class="card hero-photo-card">
-        <img id="hero-main-img" src="Nadim_Mahmud.png" alt="Nadim Mahmud Jewel" />
-        <div class="hero-mini-photos">
-          <img src="Nadim_Mahmud.png" alt="Portrait 1" onclick="document.getElementById('hero-main-img').src=this.src" />
-          <img src="Md_NADIM_MAHMUD.png" alt="Portrait 2" onclick="document.getElementById('hero-main-img').src=this.src" />
-        </div>
-      </div>
-    </section>
-
-    <section class="container" style="padding-top: 0;">
-      <div class="stats-grid">
-        <div class="card stat"><h3>2 Degrees</h3><p>Mechanical (China) &amp; Marine (BD)</p></div>
-        <div class="card stat"><h3>5 Languages</h3><p>English, Chinese, Bangla, Hindi, Urdu</p></div>
-        <div class="card stat"><h3>EV &amp; LFP</h3><p>BOM, BMS &amp; Export Compliance</p></div>
-        <div class="card stat"><h3>Global B2B</h3><p>Asia, Europe, Africa &amp; S. America</p></div>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="container">
-      <h2 class="section-title">Career Experience</h2>
-      <p class="section-sub">Hands-on leadership across new energy vehicles, international trade in China, and automotive/marine engineering in Bangladesh.</p>
-      <div class="timeline">
-        <div class="card">
-          <div class="job-head">
-            <h3>Founder &amp; Operator — Victory Trade International (vnmtrade.com)</h3>
-            <span class="job-date">Current</span>
-          </div>
-          <p class="desc">Sourcing electric vehicles, Grade-A LFP lithium batteries, motors, spare parts, and smart home products from China for retail, wholesale, and cross-border trade across South Asia, Africa, Europe, and South America.</p>
-        </div>
-        <div class="card">
-          <div class="job-head">
-            <h3>Foreign Trade Manager</h3>
-            <span class="job-date">Jun 2026 – Aug 2026</span>
-          </div>
-          <div class="job-company">Fengxian Shijixing New Energy Technology Co., Ltd. (Xuzhou, China)</div>
-          <p class="desc">Managed international trade operations and overseas client relationships in the new energy vehicle sector.</p>
-        </div>
-        <div class="card">
-          <div class="job-head">
-            <h3>International Trade Manager</h3>
-            <span class="job-date">Apr 2025 – Jun 2026</span>
-          </div>
-          <div class="job-company">Shandong Leimai New Energy Vehicle Industry Co., Ltd. (Jining, China)</div>
-          <p class="desc">Bridged overseas buyer requirements with internal R&amp;D, BOM reviews, export compliance, factory audits, and after-sales training.</p>
-        </div>
-        <div class="card">
-          <div class="job-head">
-            <h3>Foreign Trade Manager</h3>
-            <span class="job-date">Mar 2024 – Mar 2025</span>
-          </div>
-          <div class="job-company">Anhui Lingyuntong International Trade Co., Ltd. (Suzhou, Anhui, China)</div>
-          <p class="desc">Oversaw cross-border B2B account management and import/export channels.</p>
-        </div>
-        <div class="card">
-          <div class="job-head">
-            <h3>New Energy Manufacturing Sector</h3>
-            <span class="job-date">Dec 2022 – Feb 2024</span>
-          </div>
-          <div class="job-company">Hunan Beite New Energy Technology Co., Ltd. (Yueyang, China)</div>
-          <p class="desc">Contributed to new energy manufacturing operations and technical coordination.</p>
-        </div>
-        <div class="card">
-          <div class="job-head">
-            <h3>Executive Service Engineer &amp; AKIJ CNG Service Manager</h3>
-            <span class="job-date">Aug 2017 – Mar 2019</span>
-          </div>
-          <div class="job-company">Akij Motors (Dhaka, Bangladesh)</div>
-          <p class="desc">Led after-sales diagnostics, CNG/LPG service operations, and spare-parts imports.</p>
-        </div>
-        <div class="card">
-          <div class="job-head">
-            <h3>Junior Marine Engineer</h3>
-            <span class="job-date">Aug 2016 – Jul 2017</span>
-          </div>
-          <div class="job-company">Meghna Shipbuilders &amp; Dockyard Ltd. (Narayanganj, Bangladesh)</div>
-          <p class="desc">Supervised dockyard maintenance across marine propulsion engines, generators, and auxiliary systems.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Certificates & Honors -->
-    <section id="credentials" class="container">
-      <h2 class="section-title">Certificates, Transcripts &amp; Honors</h2>
-      <p class="section-sub">Click any document to open a full-size view.</p>
-
-      <div class="tabs">
-        <button class="tab-btn active" onclick="filterCards('all', this)">All Documents</button>
-        <button class="tab-btn" onclick="filterCards('china', this)">China B.Eng. &amp; Scholarship</button>
-        <button class="tab-btn" onclick="filterCards('marine', this)">BD Marine Diploma</button>
-      </div>
-
-      <div class="grid-3" id="cert-grid">
-        <div class="card media-card cert" data-cat="china" onclick="openLightbox(this)">
-          <img src="2.jpg" alt="Chinese Bachelor Degree Certificate & Transcript (1)" />
-          <h4>B.Eng. Degree Certificate &amp; Transcript (1/3)</h4>
-          <p>Mechanical Engineering — China</p>
-        </div>
-        <div class="card media-card cert" data-cat="china" onclick="openLightbox(this)">
-          <img src="3.jpg" alt="Chinese Bachelor Degree Certificate & Transcript (2)" />
-          <h4>B.Eng. Degree Certificate &amp; Transcript (2/3)</h4>
-          <p>Academic record &amp; coursework verification</p>
-        </div>
-        <div class="card media-card cert" data-cat="china" onclick="openLightbox(this)">
-          <img src="4.jpg" alt="Chinese Bachelor Degree Certificate & Transcript (3)" />
-          <h4>B.Eng. Degree Certificate &amp; Transcript (3/3)</h4>
-          <p>Academic record &amp; coursework verification</p>
-        </div>
-        <div class="card media-card cert" data-cat="china" onclick="openLightbox(this)">
-          <img src="5.jpg" alt="Honorary Credential — Liaoning Technical University Scholarship" />
-          <span class="tag-gold">荣誉证书 • Honorary Credential</span>
-          <h4>3rd Prize — International Student Academic Scholarship</h4>
-          <p>Liaoning Technical University (辽宁工程技术大学国际学生学业奖学金 三等奖)</p>
-        </div>
-        <div class="card media-card cert" data-cat="marine" onclick="openLightbox(this)">
-          <img src="bd_marine_diploma_certificate.png" alt="Bangladesh Marine Diploma Certificate" />
-          <h4>Bangladesh Marine Diploma Certificate</h4>
-          <p>4-Year Marine Engineering Program</p>
-        </div>
-        <div class="card media-card cert" data-cat="marine" onclick="openLightbox(this)">
-          <img src="bd_marine_diploma_certificate1.jpg" alt="Bangladesh Marine Diploma Certificate (Alt)" />
-          <h4>Marine Diploma Certificate (Scan)</h4>
-          <p>Original credential copy</p>
-        </div>
-        <div class="card media-card cert" data-cat="marine" onclick="openLightbox(this)">
-          <img src="bd_marine_diploma_certificate_cn.jpg" alt="Bangladesh Marine Diploma Chinese Translation" />
-          <h4>Marine Diploma — Chinese Translation</h4>
-          <p>Certified CN version for international verification</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Field Research & Professional Gallery -->
-    <section id="gallery" class="container">
-      <h2 class="section-title">Field Research &amp; Professional Gallery</h2>
-      <p class="section-sub">On-site EV factory operations, client and government meetings, and roadside mobility research across Bangladesh and Cambodia.</p>
-      <div class="grid-3">
-        <div class="card media-card" onclick="openLightbox(this)">
-          <img src="ev_factory_office.jpg" alt="EV Factory & Office Operations" />
-          <h4>EV Factory &amp; Office</h4>
-          <p>Production coordination &amp; overseas trade operations</p>
-        </div>
-        <div class="card media-card" onclick="openLightbox(this)">
-          <img src="meetingwithforeignclientandchinesegovleader.jpg" alt="Meeting with Foreign Client & Chinese Government Leader" />
-          <h4>Client &amp; Official Meeting</h4>
-          <p>Cross-border trade delegation &amp; partnership dialogue</p>
-        </div>
-        <div class="card media-card" onclick="openLightbox(this)">
-          <img src="bdresearch.JPG" alt="Bangladesh Roadside Mobility Research" />
-          <h4>Bangladesh Field Research</h4>
-          <p>Local EV &amp; mobility market assessment</p>
-        </div>
-        <div class="card media-card" onclick="openLightbox(this)">
-          <img src="cambodia_roadside_research.jpg" alt="Cambodia Roadside Research 1" />
-          <h4>Cambodia Roadside Research (1)</h4>
-          <p>Field observation of regional vehicle usage</p>
-        </div>
-        <div class="card media-card" onclick="openLightbox(this)">
-          <img src="cambodiaroadsideresearch2.jpg" alt="Cambodia Roadside Research 2" />
-          <h4>Cambodia Roadside Research (2)</h4>
-          <p>Market &amp; infrastructure evaluation</p>
-        </div>
-        <div class="card media-card" onclick="openLightbox(this)">
-          <img src="cambodiatour.jpg" alt="Cambodia Field Tour" />
-          <h4>Cambodia Field Tour</h4>
-          <p>Regional mobility &amp; business visit</p>
-        </div>
-        <div class="card media-card" onclick="openLightbox(this)">
-          <img src="milan.jpg" alt="Milan Visit" />
-          <h4>Milan</h4>
-          <p>International exposure &amp; market perspective</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- References -->
-    <section id="references" class="container">
-      <h2 class="section-title">References</h2>
-      <p class="section-sub">Professional and academic references from previous roles and institutions. (Replace the bracketed lines with the exact details from your older resume.)</p>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Reference 1</h3>
-          <p class="job-company">[Name &amp; Title]</p>
-          <p class="desc">[Organization / Company Name]<br />Email: [email@example.com] • Phone/WeChat: [+86 / +880 ...]</p>
-        </div>
-        <div class="card">
-          <h3>Reference 2</h3>
-          <p class="job-company">[Name &amp; Title]</p>
-          <p class="desc">[Organization / Company Name]<br />Email: [email@example.com] • Phone/WeChat: [+86 / +880 ...]</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="container">
-      <h2 class="section-title">Contact</h2>
-      <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px;">
-        <div>
-          <h3>Let's connect for International Trade, EV, LFP Battery &amp; Engineering roles</h3>
-          <p class="desc">Available for opportunities across China, Europe, Nordic countries, Canada, and global remote/relocation roles.</p>
-        </div>
-        <div class="btn-row">
-          <a href="https://vnmtrade.com" target="_blank" rel="noopener" class="btn btn-primary">vnmtrade.com</a>
-          <a href="https://vnmtrade.github.io/ABOUT-NADIM-MAHMUD-JEWEL-/" target="_blank" rel="noopener" class="btn btn-outline">Previous Portfolio</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    &copy; 2026 Nadim Mahmud Jewel. All rights reserved.
-  </footer>
-
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
-    <div class="lightbox-inner">
-      <img id="lightbox-img" src="" alt="" />
-      <p class="lightbox-caption" id="lightbox-caption"></p>
-    </div>
+    <select id="langSelect" class="lang-select" aria-label="Language">
+      <option value="en">EN</option>
+      <option value="zh">中文</option>
+      <option value="fr">FR</option>
+      <option value="it">IT</option>
+      <option value="es">ES</option>
+      <option value="de">DE</option>
+    </select>
   </div>
+</nav>
+</header>
 
-  <script>
-    // Animated particle network background
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let width, height, particles;
+<main class="container" id="top">
 
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
+  <!-- Two-Sector Hub Hero -->
+  <section class="resume-section" style="text-align: center; padding-top: 52px;">
+    <div class="eyebrow">Your Professional Portfolio</div>
+    <h1>MD NADIM MAHMUD JEWEL</h1>
+    <p style="margin: 0 auto 14px; font-size: 1.05rem;">
+      Marine &amp; Mechanical Engineer | International Manufacturing &amp; Trade
+    </p>
+    <span class="date">Open to International Opportunities</span>
 
-    const count = Math.min(85, Math.floor((window.innerWidth * window.innerHeight) / 14000));
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.55,
-      vy: (Math.random() - 0.5) * 0.55,
-      r: Math.random() * 1.8 + 1
-    }));
+    <!-- Split Sector Cards -->
+    <div id="careers" class="grid" style="margin-top: 34px; text-align: left;">
+      <a href="EV/index.html" class="card" style="display: block;">
+        <img
+          src="ev_factory_office.jpg"
+          alt="EV & Automotive Manufacturing"
+          style="width: 100%; height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 14px; border: 1px solid rgba(56,189,248,0.2);"
+        >
+        <h3>EV &amp; Automotive</h3>
+        <p>Engineering, manufacturing, EV components, Grade-A LFP/BMS sourcing, technical sales, and QC.</p>
+        <span style="color: var(--blue); font-weight: 700; font-size: 0.92rem;">View EV Resume →</span>
+      </a>
 
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
+      <a href="marine/index.html" class="card" style="display: block;">
+        <img
+          src="bd_marine_diploma_certificate.png"
+          alt="Marine & Boatbuilding Engineering"
+          style="width: 100%; height: 220px; object-fit: cover; object-position: top; border-radius: 10px; margin-bottom: 14px; border: 1px solid rgba(56,189,248,0.2);"
+        >
+        <h3>Marine &amp; Boatbuilding</h3>
+        <p>Marine engineering, MT Mercantile 14 sea service, dockyard fleet maintenance, 5083/5086 aluminum vessels &amp; yacht manufacturing.</p>
+        <span style="color: var(--green); font-weight: 700; font-size: 0.92rem;">View Marine Resume →</span>
+      </a>
+    </div>
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
-        ctx.fill();
+    <!-- Quick Jump Strip -->
+    <div class="grid-3" style="margin-top: 22px;">
+      <a href="#credentials" class="card" style="text-align: center; padding: 14px;">
+        <strong style="color: var(--text);">Education &amp; Certificates</strong>
+      </a>
+      <a href="marine/index.html#experience" class="card" style="text-align: center; padding: 14px;">
+        <strong style="color: var(--text);">Marine Experience</strong>
+      </a>
+      <a href="#contact" class="card" style="text-align: center; padding: 14px;">
+        <strong style="color: var(--text);">Contact</strong>
+      </a>
+    </div>
+  </section>
 
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const dx = p.x - q.x;
-          const dy = p.y - q.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 130) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${0.18 * (1 - dist / 130)})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(draw);
-    }
-    draw();
+  <!-- Verified Degrees & Official Credentials -->
+  <section class="resume-section reveal" id="credentials">
+    <div class="section-head">
+      <h2 data-i18n="creds_title">Verified Degrees &amp; Official Credentials</h2>
+    </div>
+    <p style="margin-bottom: 18px;">Click any certificate or transcript to open a full-size preview.</p>
 
-    // Filter tabs
-    function filterCards(cat, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('#cert-grid .card').forEach(card => {
-        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
-      });
-    }
+    <div class="gallery">
+      <figure>
+        <img src="2.jpg" alt="Chinese Bachelor Degree Certificate & Transcript (1/3)">
+        <figcaption>B.Eng. Degree Certificate &amp; Transcript (1/3)</figcaption>
+      </figure>
+      <figure>
+        <img src="3.jpg" alt="Chinese Bachelor Degree Certificate & Transcript (2/3)">
+        <figcaption>B.Eng. Degree Certificate &amp; Transcript (2/3)</figcaption>
+      </figure>
+      <figure>
+        <img src="4.jpg" alt="Chinese Bachelor Degree Certificate & Transcript (3/3)">
+        <figcaption>B.Eng. Degree Certificate &amp; Transcript (3/3)</figcaption>
+      </figure>
+      <figure>
+        <img src="5.jpg" alt="Liaoning Technical University Honorary Credential">
+        <figcaption><span class="tag-gold">荣誉证书</span> · 3rd Prize Academic Scholarship, Liaoning Technical University</figcaption>
+      </figure>
+      <figure>
+        <img src="bd_marine_diploma_certificate.png" alt="Bangladesh Marine Diploma Certificate">
+        <figcaption>BD Marine Diploma Certificate</figcaption>
+      </figure>
+      <figure>
+        <img src="bd_marine_diploma_certificate1.jpg" alt="Bangladesh Marine Diploma Scan">
+        <figcaption>Marine Diploma Certificate (Scan)</figcaption>
+      </figure>
+      <figure>
+        <img src="bd_marine_diploma_certificate_cn.jpg" alt="Bangladesh Marine Diploma Chinese Translation">
+        <figcaption>Marine Diploma — Certified Chinese Translation</figcaption>
+      </figure>
+    </div>
+  </section>
 
-    // Lightbox
-    function openLightbox(card) {
-      const img = card.querySelector('img');
-      const title = card.querySelector('h4')?.innerText || img.alt;
-      document.getElementById('lightbox-img').src = img.src;
-      document.getElementById('lightbox-caption').innerText = title;
-      document.getElementById('lightbox').classList.add('open');
-    }
-    function closeLightbox(e) {
-      if (!e || e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
-        document.getElementById('lightbox').classList.remove('open');
-      }
-    }
-  </script>
+  <!-- Field Research & Professional Gallery -->
+  <section class="resume-section reveal" id="gallery">
+    <div class="section-head">
+      <h2 data-i18n="gallery_title">Professional Gallery</h2>
+    </div>
+    <div class="gallery">
+      <figure>
+        <img src="ev_factory_office.jpg" alt="EV Factory & Office Operations">
+        <figcaption>EV Factory &amp; Office Operations</figcaption>
+      </figure>
+      <figure>
+        <img src="meetingwithforeignclientandchinesegovleader.jpg" alt="Meeting with Foreign Client and Chinese Official">
+        <figcaption>Client &amp; Official Delegation Meeting</figcaption>
+      </figure>
+      <figure>
+        <img src="bdresearch.JPG" alt="Bangladesh Roadside Mobility Research">
+        <figcaption>Bangladesh Field Research</figcaption>
+      </figure>
+      <figure>
+        <img src="cambodia_roadside_research.jpg" alt="Cambodia Roadside Research 1">
+        <figcaption>Cambodia Roadside Research (1)</figcaption>
+      </figure>
+      <figure>
+        <img src="cambodiaroadsideresearch2.jpg" alt="Cambodia Roadside Research 2">
+        <figcaption>Cambodia Roadside Research (2)</figcaption>
+      </figure>
+      <figure>
+        <img src="cambodiatour.jpg" alt="Cambodia Field Tour">
+        <figcaption>Cambodia Field Tour</figcaption>
+      </figure>
+      <figure>
+        <img src="milan.jpg" alt="Milan Visit">
+        <figcaption>Milan — International Exposure</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="resume-section reveal" id="contact">
+    <div class="section-head">
+      <h2 data-i18n="nav_contact">Contact</h2>
+    </div>
+    <div class="card">
+      <p><strong>Email:</strong> <a data-contact="email" href="#"></a></p>
+      <p><strong>Phone / WhatsApp:</strong> <span data-contact="phone"></span></p>
+      <p><strong>WeChat:</strong> <span data-contact="wechat"></span></p>
+      <p><strong>LinkedIn:</strong> <a data-contact="linkedin" href="#" target="_blank" rel="noopener">Profile</a></p>
+      <div class="buttons">
+        <a class="btn" href="marine/index.html">Open Marine Resume (Print-Ready)</a>
+        <a class="btn secondary" href="EV/index.html">Open EV Resume (Print-Ready)</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 MD Nadim Mahmud Jewel. All rights reserved.
+</footer>
+
+<script src="assets/app.js"></script>
 </body>
 </html>
