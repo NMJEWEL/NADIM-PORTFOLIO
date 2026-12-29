@@ -20,7 +20,7 @@ const TRANSLATIONS = {
     careers_title: "Two Specialized Professional Resumes",
     ev_btn: "View EV Resume →", marine_btn: "View Marine Resume →",
     creds_title: "Verified Degrees & Official Credentials",
-    creds_desc: "Click any certificate to inspect full-size. Bangladeshi Marine Diploma includes Education Board & Chinese Embassy attestation.",
+    creds_desc: "Click any certificate to inspect full-size. Bangladeshi Marine Diploma includes Education Board, Foreign Ministry & Chinese Embassy attestation, plus certified Chinese translation.",
     gallery_title: "Professional Gallery"
   },
   zh: {
@@ -36,7 +36,7 @@ const TRANSLATIONS = {
     careers_title: "两份专项职业简历",
     ev_btn: "查看电动车简历 →", marine_btn: "查看船舶简历 →",
     creds_title: "认证学历与荣誉资质",
-    creds_desc: "点击证书查看大图。孟加拉国轮机工程文凭已附教育委员会与中国大使馆双认证。",
+    creds_desc: "点击证书查看大图。孟加拉国轮机工程文凭已附教育委员会、外交部与中国大使馆认证及中文翻译件。",
     gallery_title: "职业图库"
   },
   fr: {
@@ -52,7 +52,7 @@ const TRANSLATIONS = {
     careers_title: "Deux CV Professionnels Spécialisés",
     ev_btn: "Voir CV Auto / VE →", marine_btn: "Voir CV Marine →",
     creds_title: "Diplômes Vérifiés & Attestations",
-    creds_desc: "Cliquez sur un certificat pour l'agrandir. Diplôme maritime attesté par l'Education Board et l'Ambassade de Chine.",
+    creds_desc: "Cliquez sur un certificat pour l'agrandir. Diplôme maritime attesté par l'Education Board, le Ministère des Affaires étrangères et l'Ambassade de Chine.",
     gallery_title: "Galerie Professionnelle"
   },
   it: {
@@ -68,7 +68,7 @@ const TRANSLATIONS = {
     careers_title: "Due CV Professionali Specializzati",
     ev_btn: "Vedi CV Auto / EV →", marine_btn: "Vedi CV Nautica →",
     creds_title: "Diplomi Verificati e Credenziali",
-    creds_desc: "Clicca su qualsiasi certificato per ingrandirlo. Diploma nautico attestato dall'Education Board e dall'Ambasciata Cinese.",
+    creds_desc: "Clicca su qualsiasi certificato per ingrandirlo. Diploma nautico attestato dall'Education Board, dal Ministero degli Esteri e dall'Ambasciata Cinese.",
     gallery_title: "Galleria Professionale"
   },
   es: {
@@ -84,7 +84,7 @@ const TRANSLATIONS = {
     careers_title: "Dos Currículums Especializados",
     ev_btn: "Ver CV Auto / EV →", marine_btn: "Ver CV Marina →",
     creds_title: "Títulos Verificados y Certificados",
-    creds_desc: "Haz clic en cualquier certificado para verlo completo. Diploma marítimo con atestación de la Junta Educativa y la Embajada China.",
+    creds_desc: "Haz clic en cualquier certificado para verlo completo. Diploma marítimo con atestación de la Junta Educativa, Cancillería y la Embajada China.",
     gallery_title: "Galería Profesional"
   },
   de: {
@@ -100,74 +100,8 @@ const TRANSLATIONS = {
     careers_title: "Zwei spezialisierte Lebensläufe",
     ev_btn: "EV-Lebenslauf →", marine_btn: "Marine-Lebenslauf →",
     creds_title: "Beglaubigte Abschlüsse & Zertifikate",
-    creds_desc: "Klicken Sie auf ein Zertifikat für die Vollansicht. Marine-Diplom mit Bestätigung des Education Board & der chinesischen Botschaft.",
+    creds_desc: "Klicken Sie auf ein Zertifikat für die Vollansicht. Marine-Diplom mit Bestätigung des Education Board, Außenministerium & chinesischer Botschaft.",
     gallery_title: "Professionelle Galerie"
-  }
-};
-
-// Smart HR Executive Summary (Key Points Only — No Story Paragraphs)
-const HR_SUMMARIES = {
-  about: {
-    title: "Executive Profile & Core Value",
-    bullets: [
-      "Dual-qualified: Diploma in Marine Engineering (Bangladesh) + B.Eng. Mechanical Design, Manufacturing & Automation (China)",
-      "Experience across marine vessel operations (60+ fleet), commercial vehicle diagnostics, Chinese manufacturing & B2B trade",
-      "Languages: English, Chinese, Bangla, Hindi, Urdu (cross-border factory & client coordination)",
-      "Available immediately for full-time roles in China or international markets"
-    ]
-  },
-  experience: {
-    title: "Key Experience Highlights",
-    bullets: [
-      "MT Mercantile 14 (Meghna Group, IMO 8669735): Trainee Engineer, 2,116 DWT / 842 GT oil tanker (~4 months)",
-      "Fishing Vessel: Junior Marine Engineer, onboard operations (~4 months)",
-      "Dockyard Operations: Junior Marine Engineer supporting 60+ vessels incl. 2,500T tankers/carriers & 3,500T new builds (~1.2 yrs)",
-      "Akij Motors (Bangladesh): Executive Service Engineer / CNG Service Manager — diagnostics & spare parts",
-      "Chinese Manufacturing & Trade: Foreign Trade Manager — BOM/CAD alignment, factory audits, QC & overseas B2B sales"
-    ]
-  },
-  credentials: {
-    title: "Verified Degrees & Official Attestations",
-    bullets: [
-      "B.Eng. Mechanical Design, Manufacturing & Automation — Liaoning Technical University, China (Government-verified)",
-      "Diploma in Engineering (Marine Technology) — Bangladesh, 4-year program (Education Board & Chinese Embassy attested)",
-      "Additional technical, welding, safety & honorary credentials available upon request"
-    ]
-  },
-  summary: {
-    title: "Marine & Boatbuilding — Executive Summary",
-    bullets: [
-      "Dual-qualified Marine & Mechanical Engineer targeting aluminum boats, commercial workboats & yacht manufacturing",
-      "Focus areas: 5083/5086 marine-grade aluminum vessels, technical sales, production coordination, QC & after-sales",
-      "Hands-on vessel exposure: oil products tanker (MT Mercantile 14), fishing vessel, 60+ vessel dockyard fleet",
-      "Fluent across 5 languages incl. Chinese for seamless shipyard-to-client communication",
-      "Career goal: 5–10-year commitment | Availability: Immediate (China & international)"
-    ]
-  },
-  skills: {
-    title: "Core Technical & Industry Competencies",
-    bullets: [
-      "Marine vessel operations, dockyard maintenance & propulsion fundamentals",
-      "Mechanical design, welding exposure, BOM/CAD alignment & technical documentation",
-      "5083/5086 aluminum boatbuilding application focus (transferable manufacturing skills)",
-      "Quality inspection, factory audit support & regulatory compliance",
-      "International B2B technical sales, overseas customer development & after-sales support"
-    ]
-  },
-  education: {
-    title: "Verified Education",
-    bullets: [
-      "B.Eng. Mechanical Design, Manufacturing & Automation — Liaoning Technical University, China (Attested)",
-      "Diploma in Engineering (Marine Technology) — Bangladesh, 4 years (Education Board & Chinese Embassy attested)"
-    ]
-  },
-  objective: {
-    title: "Career Objective & Availability",
-    bullets: [
-      "Target: 5–10-year career with an established international boatbuilding or marine manufacturing company",
-      "Roles: Overseas Technical Sales, Business Development, Production Coordination, QC, or After-Sales Support",
-      "Availability: Immediately available for full-time opportunities in China or international markets"
-    ]
   }
 };
 
@@ -181,144 +115,129 @@ function applyLanguage(lang) {
   });
 }
 
-function getHrSummaryForPage(sectionId) {
-  const isEvPage = window.location.pathname.toUpperCase().includes("/EV/");
-  if (isEvPage) {
-    if (sectionId === "summary") {
-      return {
-        title: "Automotive & EV — Executive Summary",
-        bullets: [
-          "Mechanical Engineer (B.Eng., Liaoning Technical University) + Marine Engineering Diploma",
-          "Experience in Chinese EV/manufacturing environments, BOM/CAD alignment, factory audits & B2B trade",
-          "Commercial vehicle diagnostics & troubleshooting background (Akij Motors)",
-          "5-language communication incl. Chinese for OEM, supplier & overseas client alignment"
-        ]
-      };
-    }
-    if (sectionId === "skills") {
-      return {
-        title: "EV & Manufacturing Competencies",
-        bullets: [
-          "EV & commercial vehicle engineering fundamentals, diagnostics & technical troubleshooting",
-          "BOM/CAD coordination, production alignment, technical documentation & compliance",
-          "Quality assurance, factory audit support & international B2B sales/market development"
-        ]
-      };
-    }
+// Clean A4 Resume Print (replaces raw browser dark-mode print dump)
+function printCleanResume() {
+  const isMarine = window.location.pathname.toLowerCase().includes("/marine/");
+  const photoSrc = isMarine ? "../Md_NADIM_MAHMUD.png" : "../Nadim_Mahmud.png";
+  const roleLabel = isMarine
+    ? "Marine & Mechanical Engineer | Boatbuilding | International Technical Sales"
+    : "Mechanical Engineer | EV Manufacturing | International Technical Trade";
+  const eyebrowLabel = isMarine
+    ? "Professional Resume · Marine & Boatbuilding"
+    : "Professional Resume · Automotive & Green Energy";
+
+  const sections = Array.from(document.querySelectorAll("main .resume-section"))
+    .map(sec => {
+      const clone = sec.cloneNode(true);
+      clone.querySelectorAll(".no-print, button").forEach(n => n.remove());
+      return `<section class="doc-sec">${clone.innerHTML}</section>`;
+    })
+    .join("");
+
+  const win = window.open("", "_blank", "width=920,height=820");
+  if (!win) {
+    window.print();
+    return;
   }
-  return HR_SUMMARIES[sectionId] || null;
-}
 
-function printSection(sectionId, fallbackTitle) {
-  const summary = getHrSummaryForPage(sectionId);
-  const bullets = summary ? summary.bullets : [];
-  const heading = summary ? summary.title : (fallbackTitle || "Executive Summary");
-
-  const win = window.open("", "_blank", "width=900,height=750");
-  if (!win) return;
-
-  const contentHtml = summary
-    ? `<ul class="hr-list">${bullets.map(b => `<li>${b}</li>`).join("")}</ul>`
-    : (document.getElementById(sectionId)?.innerHTML || "");
-
-  win.document.write(`
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <meta charset="UTF-8">
-      <title>MD Nadim Mahmud Jewel — ${heading}</title>
-      <style>
-        @page { size: A4; margin: 14mm; }
-        * { box-sizing: border-box; }
-        body {
-          font-family: "Segoe UI", Arial, sans-serif;
-          color: #0f172a;
-          margin: 0;
-          padding: 0;
-          line-height: 1.5;
-          font-size: 12.5px;
-        }
-        .sheet { border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
-        .top {
-          background: #0f172a;
-          color: #ffffff;
-          padding: 20px 24px;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          gap: 16px;
-        }
-        .top h1 { margin: 0; font-size: 20px; letter-spacing: 0.4px; }
-        .top .sub { font-size: 12px; color: #38bdf8; margin-top: 4px; font-weight: 600; }
-        .top .contact { text-align: right; font-size: 11px; color: #cbd5e1; line-height: 1.55; }
-        .stats {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          background: #f8fafc;
-          border-bottom: 1px solid #e2e8f0;
-          text-align: center;
-          padding: 10px 16px;
-        }
-        .stat b { display: block; font-size: 14px; color: #0284c7; }
-        .stat span { font-size: 10px; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; }
-        .body { padding: 20px 24px; }
-        h2 {
-          font-size: 14px;
-          text-transform: uppercase;
-          letter-spacing: 0.8px;
-          color: #0f172a;
-          border-left: 4px solid #0284c7;
-          padding-left: 10px;
-          margin: 0 0 12px;
-        }
-        .hr-list { margin: 0; padding-left: 18px; }
-        .hr-list li { margin-bottom: 8px; color: #1e293b; }
-        .foot {
-          background: #f8fafc;
-          border-top: 1px solid #e2e8f0;
-          padding: 10px 24px;
-          font-size: 10.5px;
-          color: #64748b;
-          display: flex;
-          justify-content: space-between;
-        }
-        button, .no-print { display: none !important; }
-      </style>
-    </head>
-    <body>
-      <div class="sheet">
-        <div class="top">
-          <div>
-            <h1>MD NADIM MAHMUD JEWEL</h1>
-            <div class="sub">Marine &amp; Mechanical Engineer · Technical Trade &amp; Manufacturing</div>
-          </div>
-          <div class="contact">
-            Email: ${CONTACT_INFO.email}<br>
-            WhatsApp / Phone: ${CONTACT_INFO.phone}<br>
-            WeChat: ${CONTACT_INFO.wechat}
-          </div>
-        </div>
-        <div class="stats">
-          <div class="stat"><b>2 Degrees</b><span>Marine + Mech. Eng.</span></div>
-          <div class="stat"><b>4.26 / 4.5</b><span>Practice GPA (China)</span></div>
-          <div class="stat"><b>5 Languages</b><span>EN · ZH · BN · HI · UR</span></div>
-          <div class="stat"><b>10 Years</b><span>2016–2026 Verified</span></div>
-        </div>
-        <div class="body">
-          <h2>${heading}</h2>
-          ${contentHtml}
-        </div>
-        <div class="foot">
-          <span>Full Portfolio: https://nmjewel.github.io/NADIM-PORTFOLIO/</span>
-          <span>6 Degrees &amp; 6 Employer Letters Available for Verification</span>
-        </div>
-      </div>
-    </body>
-    </html>
-  `);
+  win.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MD Nadim Mahmud Jewel — Resume</title>
+<style>
+  @page { size: A4 portrait; margin: 11mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Inter, Arial, sans-serif;
+    color: #0f172a;
+    background: #fff;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+  .doc-header {
+    display: grid;
+    grid-template-columns: 92px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #0f172a;
+    margin-bottom: 12px;
+  }
+  .doc-photo {
+    width: 92px;
+    height: 114px;
+    object-fit: cover;
+    object-position: 50% 15%;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+  }
+  .doc-eyebrow {
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #0369a1;
+  }
+  h1 { margin: 2px 0; font-size: 17pt; letter-spacing: 0.3px; }
+  .doc-role { font-size: 9.8pt; font-weight: 600; color: #334155; }
+  .doc-meta {
+    text-align: right;
+    font-size: 8.6pt;
+    color: #334155;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .doc-sec {
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .doc-sec:last-child { border-bottom: none; }
+  .section-head { margin-bottom: 4px; }
+  h2 {
+    margin: 0 0 6px;
+    font-size: 11.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #0f172a;
+    border-left: 3px solid #0284c7;
+    padding-left: 8px;
+  }
+  h3 { margin: 7px 0 2px; font-size: 10.2pt; color: #0f172a; }
+  .date { margin: 0 0 3px; font-size: 8.5pt; font-weight: 700; color: #047857; }
+  p { margin: 0 0 5px; color: #1e293b; }
+  ul { margin: 3px 0 6px; padding-left: 18px; }
+  li { margin: 2.5px 0; color: #1e293b; }
+  a { color: #0369a1; text-decoration: none; }
+</style>
+</head>
+<body>
+  <header class="doc-header">
+    <img class="doc-photo" src="${photoSrc}" alt="MD Nadim Mahmud Jewel">
+    <div>
+      <div class="doc-eyebrow">${eyebrowLabel}</div>
+      <h1>MD NADIM MAHMUD JEWEL</h1>
+      <div class="doc-role">${roleLabel}</div>
+    </div>
+    <div class="doc-meta">
+      <div><strong>Email:</strong> ${CONTACT_INFO.email}</div>
+      <div><strong>Phone/WA:</strong> ${CONTACT_INFO.phone}</div>
+      <div><strong>WeChat:</strong> ${CONTACT_INFO.wechat}</div>
+      <div><strong>Portfolio:</strong> nmjewel.github.io/NADIM-PORTFOLIO</div>
+    </div>
+  </header>
+  ${sections}
+  <script>
+    const img = document.querySelector(".doc-photo");
+    const go = () => setTimeout(() => { window.print(); }, 200);
+    if (img.complete) go(); else { img.onload = go; img.onerror = go; }
+  <\/script>
+</body>
+</html>`);
   win.document.close();
-  win.focus();
-  setTimeout(() => win.print(), 250);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -338,6 +257,15 @@ document.addEventListener("DOMContentLoaded", () => {
     else el.textContent = CONTACT_INFO.linkedin;
   });
 
+  // Override Print / Save Full Resume button to use clean A4 sheet
+  document.querySelectorAll("button[onclick*='window.print']").forEach(btn => {
+    btn.removeAttribute("onclick");
+    btn.addEventListener("click", e => {
+      e.preventDefault();
+      printCleanResume();
+    });
+  });
+
   // Language switcher init
   const savedLang = localStorage.getItem("portfolio_lang") || "en";
   const select = document.getElementById("langSelect");
@@ -355,7 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-  // Lightbox for gallery & certificates
+  // Lightbox for gallery & certificates (keeps rotation synced)
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lightboxImg");
   const lbCap = document.getElementById("lightboxCap");
@@ -365,6 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const img = fig.querySelector("img");
         const cap = fig.querySelector("figcaption");
         lbImg.src = img.src;
+        lbImg.style.setProperty("--img-rot", img.style.getPropertyValue("--img-rot") || "0deg");
         lbCap.textContent = cap ? cap.textContent : img.alt;
         lb.classList.add("open");
       });
